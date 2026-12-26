@@ -190,7 +190,16 @@
     } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
     const WHATSAPP_DESTINO = '5598985742880';
-    let config = { name: 'Restaurante Sabor Caseiro', phone: '(98) 98574-2880', address: 'Cid. Operária - São Luís/MA', time: '30-40 min', fee: 5.00, pix: '', logo: 'food.png' };
+
+    let config = {
+      name: 'Restaurante Sabor Caseiro',
+      phone: '(98) 98574-2880',
+      address: 'Cid. Operária - São Luís/MA',
+      time: '30-40 min',
+      fee: 5.00,
+      pix: '',
+      logo: 'food.png'
+    };
     let dishes = [];
     let drinks = [];
     let cart = [];
@@ -199,12 +208,113 @@
     let lastOrderMeta = null;
     let selectedStars = 5;
 
-    const fmt = v => 'R$ ' + Number(v || 0).toFixed(2).replace('.', ',');
+    const toMoney = v => {
+      if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
+      const cleaned = String(v ?? '0').replace(/[^\d,.-]/g, '').replace(',', '.');
+      const parsed = parseFloat(cleaned);
+      return Number.isFinite(parsed) ? parsed : 0;
+    };
+    const fmt = v => 'R$ ' + toMoney(v).toFixed(2).replace('.', ',');
     const showToast = msg => {
       const t = document.getElementById('toast');
       t.textContent = msg; t.style.display = 'block';
       clearTimeout(window._t); window._t = setTimeout(() => t.style.display = 'none', 2300);
     };
+
+    function emv(id, value) {
+      const v = String(value ?? '');
+      return id + String(v.length).padStart(2, '0') + v;
+    }
+
+    function crc16Ccitt(str) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < str.length; i++) {
+        crc ^= str.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+          crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+          crc &= 0xFFFF;
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+
+    function sanitizePixText(text, maxLen) {
+      return (text || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^A-Za-z0-9 .\-]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, maxLen) || 'LOJA';
+    }
+
+    function extractEmvFields(payload) {
+      const clean = String(payload || '').trim();
+      const fields = {};
+      let i = 0;
+      while (i + 4 <= clean.length) {
+        const id = clean.slice(i, i + 2);
+        const len = parseInt(clean.slice(i + 2, i + 4), 10);
+        if (Number.isNaN(len) || i + 4 + len > clean.length) break;
+        fields[id] = clean.slice(i + 4, i + 4 + len);
+        i += 4 + len;
+      }
+      return fields;
+    }
+
+    function buildPixFromFirestore(cfg, amount, txid = 'PEDIDO') {
+      const raw = String(cfg?.pix || '').trim();
+      if (!raw) return '';
+
+      const amountNum = Math.max(0, toMoney(amount));
+      const formattedAmount = amountNum.toFixed(2);
+      const safeTxid = sanitizePixText(txid, 25).replace(/\s+/g, '') || 'PEDIDO';
+
+      // Aceita tanto BR Code completo salvo em config.pix quanto chave Pix pura
+      const looksLikeBrCode = raw.startsWith('000201') && raw.includes('BR.GOV.BCB.PIX');
+      if (looksLikeBrCode) {
+        const fields = extractEmvFields(raw);
+        if (fields['26']) {
+          const merchantName = sanitizePixText(fields['59'] || cfg?.name || 'SABOR CASEIRO', 25);
+          const cityFromCfg = sanitizePixText((cfg?.address || '').split('-')[0] || '', 15);
+          const merchantCity = sanitizePixText(fields['60'] || cityFromCfg || 'SAO LUIS', 15);
+          const existingTxid = extractEmvFields(fields['62'] || '')['05'] || safeTxid;
+
+          const withoutCrc =
+            emv('00', fields['00'] || '01') +
+            emv('26', fields['26']) +
+            emv('52', fields['52'] || '0000') +
+            emv('53', fields['53'] || '986') +
+            emv('54', formattedAmount) +
+            emv('58', fields['58'] || 'BR') +
+            emv('59', merchantName) +
+            emv('60', merchantCity) +
+            emv('62', emv('05', sanitizePixText(existingTxid, 25).replace(/\s+/g, '') || safeTxid)) +
+            '6304';
+
+          return withoutCrc + crc16Ccitt(withoutCrc);
+        }
+      }
+
+      const merchantAccount = emv('26', emv('00', 'br.gov.bcb.pix') + emv('01', raw));
+      const merchantName = sanitizePixText(cfg?.name || 'SABOR CASEIRO', 25);
+      const citySource = (cfg?.address || '').split('-')[0] || 'SAO LUIS';
+      const merchantCity = sanitizePixText(citySource, 15);
+
+      const withoutCrc =
+        emv('00', '01') +
+        merchantAccount +
+        emv('52', '0000') +
+        emv('53', '986') +
+        emv('54', formattedAmount) +
+        emv('58', 'BR') +
+        emv('59', merchantName) +
+        emv('60', merchantCity) +
+        emv('62', emv('05', safeTxid)) +
+        '6304';
+
+      return withoutCrc + crc16Ccitt(withoutCrc);
+    }
 
     function applyConfig() {
       document.getElementById('storeName').textContent = config.name;
@@ -248,14 +358,15 @@
     window.addToCart = function (id) {
       const item = [...dishes, ...drinks].find(d => d.id === id);
       if (!item || item.active === false) return showToast('Item indisponível.');
+      const price = toMoney(item.price);
       const ex = cart.find(c => c.id === id);
-      if (ex) ex.qty += 1; else cart.push({ id: item.id, name: item.name, price: Number(item.price), qty: 1 });
+      if (ex) ex.qty += 1; else cart.push({ id: item.id, name: item.name, price, qty: 1 });
       updateCartBar(); showToast(`${item.name} adicionado!`);
     };
 
     function updateCartBar() {
       const qty = cart.reduce((s, i) => s + i.qty, 0);
-      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const sub = cart.reduce((s, i) => s + toMoney(i.price) * i.qty, 0);
       const bar = document.getElementById('cartBar');
       if (!qty) return bar.classList.remove('show');
       bar.classList.add('show');
@@ -274,8 +385,10 @@
     window.closeCheckout = () => document.getElementById('checkoutModal').classList.remove('open');
 
     function renderCartItems() {
-      const fee = Number(config.fee || 5);
-      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const fee = toMoney(config.fee);
+      const sub = cart.reduce((s, i) => s + toMoney(i.price) * i.qty, 0);
+      const total = Number((sub + fee).toFixed(2));
+
       document.getElementById('cartItems').innerHTML = cart.map(i => `
         <div class="cart-item">
           <div><strong>${i.name}</strong><br><small style="color:var(--muted);">${fmt(i.price)} un.</small></div>
@@ -286,11 +399,14 @@
           </div>
         </div>
       `).join('');
+
       document.getElementById('sumSub').textContent = fmt(sub);
       document.getElementById('sumFee').textContent = fmt(fee);
-      document.getElementById('sumTotal').textContent = fmt(sub + fee);
-      const pixBase = config.pix;
-      document.getElementById('pixCodeText').textContent = 00020126580014BR.GOV.BCB.PIX013634179b1a-374d-4cd6-aa9e-40f65fa3704e5204000053039865802BR5925Josielton Conceicao do Mo6009SAO PAULO62140510IS6CNHni976304A4CF{(sub + fee).toFixed(2).replace('.', '')}`;
+      document.getElementById('sumTotal').textContent = fmt(total);
+
+      const pixPayload = buildPixFromFirestore(config, total, 'SABORCASEIRO');
+      document.getElementById('pixCodeText').textContent =
+        pixPayload || 'Chave Pix não configurada em config/store no Firestore.';
     }
 
     window.changeQty = function (id, delta) {
@@ -317,7 +433,12 @@
       );
     };
 
-    window.copyPix = () => { navigator.clipboard?.writeText(document.getElementById('pixCodeText').textContent); showToast('Pix copiado!'); };
+    window.copyPix = () => {
+      const code = document.getElementById('pixCodeText').textContent;
+      if (!code || code.startsWith('Chave Pix')) return showToast('Pix indisponível.');
+      navigator.clipboard?.writeText(code);
+      showToast('Pix copiado!');
+    };
 
     window.validateCheckout = function () {
       const name = document.getElementById('custName').value.trim();
@@ -336,11 +457,11 @@
       const phone = document.getElementById('custPhone').value.trim();
       const phoneKey = phone.replace(/\D/g, '');
       const address = document.getElementById('custAddress').value.trim();
-      const fee = Number(config.fee || 5);
-      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const total = subtotal + fee;
+      const fee = toMoney(config.fee);
+      const subtotal = cart.reduce((s, i) => s + toMoney(i.price) * i.qty, 0);
+      const total = Number((subtotal + fee).toFixed(2));
       const itemsSummary = cart.map(i => `${i.qty}x ${i.name}`).join(', ');
-      const itemsText = cart.map(i => `• ${i.qty}x ${i.name} (${fmt(i.price * i.qty)})`).join('\n');
+      const itemsText = cart.map(i => `• ${i.qty}x ${i.name} (${fmt(toMoney(i.price) * i.qty)})`).join('\n');
 
       try {
         const orderRef = await addDoc(collection(db, 'orders'), {
@@ -407,9 +528,12 @@
     };
     window.shareStore = () => { navigator.clipboard?.writeText(location.href); showToast('Link copiado!'); };
 
-    // Listeners em tempo real
     onSnapshot(doc(db, 'config', 'store'), snap => {
-      if (snap.exists()) { config = { ...config, ...snap.data() }; applyConfig(); if (cart.length) renderCartItems(); }
+      if (snap.exists()) {
+        config = { ...config, ...snap.data() };
+        applyConfig();
+        if (cart.length) renderCartItems();
+      }
     });
     onSnapshot(collection(db, 'menu_items'), snap => {
       const all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -418,7 +542,7 @@
       window.renderMenu();
     });
     onSnapshot(query(collection(db, 'reviews'), orderBy('createdAt', 'desc')), snap => {
-      const list = snap.docs.map(d => d.data());
+      const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       const count = list.length;
       const avg = count ? (list.reduce((s, r) => s + Number(r.stars || 0), 0) / count).toFixed(1).replace('.', ',') : '4,8';
       document.getElementById('avgRating').textContent = avg;
