@@ -290,7 +290,7 @@
       document.getElementById('sumFee').textContent = fmt(fee);
       document.getElementById('sumTotal').textContent = fmt(sub + fee);
       const pixBase = config.pix ? `CHAVE PIX: ${config.pix} | ` : '';
-      document.getElementById('pixCodeText').textContent = `${pixBase}00020126580014BR.GOV.BCB.PIX0136sabor-caseiro5204000053039865802BR5925SABOR CASEIRO6008SAO LUIS62070503***6304${(sub + fee).toFixed(2).replace('.', '')}`;
+      document.getElementById('pixCodeText').textContent = `${pixBase}00020126580014BR.GOV.BCB.PIX013634179b1a-374d-4cd6-aa9e-40f65fa3704e5204000053039865802BR5925Josielton Conceicao do Mo6009SAO PAULO62140510IS6CNHni976304A4CF${(sub + fee).toFixed(2).replace('.', '')}`;
     }
 
     window.changeQty = function (id, delta) {
