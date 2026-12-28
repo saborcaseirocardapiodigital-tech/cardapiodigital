@@ -689,7 +689,14 @@
         const fee = Number(storeConfig.fee || 0);
         const total = sub + fee;
         const orderCode = 'SC-' + Math.floor(1000 + Math.random() * 9000);
-        const itemsText = cart.map(c => `${c.qty}x ${c.name}`).join('\n');
+        const orderItems = cart.map(c => ({
+          id: c.id,
+          name: c.name,
+          qty: Number(c.qty),
+          price: Number(c.price),
+          lineTotal: Number(c.price) * Number(c.qty)
+        }));
+        const itemsText = orderItems.map(c => `${c.qty}x ${c.name} — ${fmt(c.lineTotal)}`).join('\n');
         const initialStatus = pay === 'Pix' ? 'Aguardando confirmação do Pix' : 'Pendente';
 
         const docRef = await addDoc(collection(db, 'orders'), {
@@ -698,6 +705,7 @@
           phone,
           address,
           items: itemsText,
+          orderItems,
           subtotal: sub,
           deliveryFee: fee,
           total,
@@ -762,12 +770,33 @@
       return `${hh}:${mm}h`;
     }
 
-    function formatItemsList(itemsText) {
-      if (!itemsText) return [];
-      return String(itemsText)
+    function buildOrderItemLines(order) {
+      if (Array.isArray(order?.orderItems) && order.orderItems.length) {
+        return order.orderItems.map(item => {
+          const lineTotal = item.lineTotal ?? (Number(item.price || 0) * Number(item.qty || 1));
+          const hasPrice = lineTotal > 0 || item.price !== undefined;
+          return hasPrice
+            ? `${item.qty}x ${item.name} — ${fmt(lineTotal)}`
+            : `${item.qty}x ${item.name}`;
+        });
+      }
+
+      if (!order?.items) return [];
+      return String(order.items)
         .split(/\n|,\s*/)
         .map(s => s.trim())
-        .filter(Boolean);
+        .filter(Boolean)
+        .map(raw => {
+          if (raw.includes('—') || raw.includes('R$')) return raw;
+          const match = raw.match(/^(\d+)x\s+(.+)$/i);
+          if (match) {
+            const qty = Number(match[1]);
+            const name = match[2].trim();
+            const found = catalog.find(c => c.name.toLowerCase() === name.toLowerCase());
+            if (found) return `${qty}x ${name} — ${fmt(Number(found.price) * qty)}`;
+          }
+          return raw;
+        });
     }
 
     function watchOrder(id, fromPayment = false) {
@@ -794,7 +823,7 @@
       document.getElementById('trackEmpty').style.display = 'none';
       document.getElementById('trackContent').style.display = 'block';
       document.getElementById('trkCode').textContent = o.orderCode || o.id;
-      const itemLines = formatItemsList(o.items);
+      const itemLines = buildOrderItemLines(o);
       document.getElementById('trkItems').innerHTML = itemLines.map(line => `<div>• ${line}</div>`).join('');
       document.getElementById('trkTotal').textContent = `Total: ${fmt(o.total)} (${o.pay || 'Pix'})`;
 
@@ -875,7 +904,7 @@
     function buildReceiptText() {
       const o = activeOrderData;
       if (!o) return 'Nenhum pedido ativo.';
-      const lines = formatItemsList(o.items).map(i => `  - ${i}`).join('\n') || '  - Sem itens';
+      const lines = buildOrderItemLines(o).map(i => `  - ${i}`).join('\n') || '  - Sem itens';
       const subtotal = o.subtotal ?? Math.max(0, Number(o.total || 0) - Number(o.deliveryFee || 0));
       const fee = o.deliveryFee ?? Number(storeConfig.fee || 0);
       return [
