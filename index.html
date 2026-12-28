@@ -25,7 +25,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
     html, body { height: 100%; background: var(--bg); color: var(--text); overflow: hidden; }
 
-    /* Shell travado em 100dvh: topo e abas fixos, só o conteúdo rola */
     .app-shell {
       display: flex;
       flex-direction: column;
@@ -45,7 +44,6 @@
       border-bottom: 1px solid var(--border);
     }
 
-    /* Banner vermelho de largura total com foto de fundo do restaurante */
     .topbar {
       position: relative;
       color: #fff;
@@ -74,10 +72,10 @@
       z-index: 1;
     }
     .brand-row { position: relative; z-index: 2; min-width: 0; flex: 1; }
-    .brand-info h1 { font-size: 18px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 4px rgba(0,0,0,0.45); }
+    .brand-info h1 { font-size: 19px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 4px rgba(0,0,0,0.45); }
     .store-status {
       display: inline-flex; align-items: center; gap: 5px;
-      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-top: 6px;
+      font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-top: 6px;
     }
     .status-open { background: #dcfce7; color: #15803d; }
     .status-closed { background: #fee2e2; color: #b91c1c; }
@@ -85,8 +83,8 @@
     .btn-icon-top {
       position: relative; z-index: 2;
       background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.28); color: #fff;
-      width: 40px; height: 40px; border-radius: 10px; cursor: pointer;
-      display: grid; place-items: center; font-size: 16px; flex-shrink: 0;
+      width: 42px; height: 42px; border-radius: 10px; cursor: pointer;
+      display: grid; place-items: center; font-size: 17px; flex-shrink: 0;
       backdrop-filter: blur(4px);
     }
 
@@ -96,14 +94,13 @@
       background: #fff;
     }
     .tab-btn {
-      border: none; background: transparent; padding: 11px 6px;
-      font-size: 12.5px; font-weight: 700; color: var(--muted);
+      border: none; background: transparent; padding: 12px 6px;
+      font-size: 13px; font-weight: 700; color: var(--muted);
       cursor: pointer; border-bottom: 3px solid transparent;
       display: flex; align-items: center; justify-content: center; gap: 6px;
     }
     .tab-btn.active { color: var(--red); border-bottom-color: var(--red); }
 
-    /* Botões largos Cardápio / Bebidas logo acima da seção */
     .catalog-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -117,7 +114,7 @@
       border: 1.5px solid var(--border);
       background: #fff;
       color: var(--text);
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -133,7 +130,6 @@
       box-shadow: 0 4px 12px rgba(217, 20, 36, 0.22);
     }
 
-    /* Área de rolagem exclusiva */
     .scroll-area {
       flex: 1;
       overflow-y: auto;
@@ -144,7 +140,7 @@
     .section { display: none; }
     .section.active { display: block; }
 
-    .section-title { font-size: 14.5px; font-weight: 800; margin: 2px 0 10px; color: var(--text); }
+    .section-title { font-size: 15px; font-weight: 800; margin: 2px 0 10px; color: var(--text); }
 
     .item-card {
       background: var(--card);
@@ -160,21 +156,21 @@
       width: 78px; height: 78px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: #eee;
     }
     .item-body { flex: 1; min-width: 0; }
-    .item-name { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .promo-tag { background: #dcfce7; color: #15803d; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; }
-    .item-desc { font-size: 12px; color: var(--muted); margin: 3px 0 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .item-name { font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .promo-tag { background: #dcfce7; color: #15803d; font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 999px; }
+    .item-desc { font-size: 12.5px; color: var(--muted); margin: 3px 0 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .item-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .item-price { font-size: 14.5px; font-weight: 800; color: var(--green); }
+    .item-price { font-size: 15px; font-weight: 800; color: var(--green); }
 
     .btn {
-      border: none; border-radius: 8px; padding: 9px 14px; font-size: 13px;
+      border: none; border-radius: 8px; padding: 10px 14px; font-size: 13.5px;
       font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn-red { background: var(--red); color: #fff; }
     .btn-green { background: var(--green); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-light { background: #fff; color: var(--text); border: 1px solid var(--border); }
-    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .btn-sm { padding: 7px 11px; font-size: 12.5px; }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .card {
@@ -182,16 +178,14 @@
       border-radius: 12px; padding: 14px; margin-bottom: 12px;
     }
 
-    /* Barra fixa inferior do carrinho */
     .cart-bar {
       position: absolute; bottom: 12px; left: 12px; right: 12px;
       background: var(--red); color: #fff; border-radius: 12px;
-      padding: 12px 16px; display: none; align-items: center; justify-content: space-between;
+      padding: 13px 16px; display: none; align-items: center; justify-content: space-between;
       box-shadow: 0 8px 20px rgba(217,20,36,0.35); cursor: pointer; z-index: 45;
     }
     .cart-bar.show { display: flex; }
 
-    /* Modais em tela cheia */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; background: #fff;
       z-index: 100; align-items: stretch; justify-content: center;
@@ -203,17 +197,17 @@
     }
     .modal-header {
       padding: 14px 16px; border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 15px;
+      display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 16px;
       flex-shrink: 0;
     }
     .modal-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
     .modal-footer { padding: 12px 16px; border-top: 1px solid var(--border); background: #f9fafb; display: flex; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
 
     .form-group { margin-bottom: 11px; }
-    .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
     input, select, textarea {
       width: 100%; padding: 10px 12px; border: 1px solid var(--border);
-      border-radius: 9px; font-size: 13.5px; background: #fff;
+      border-radius: 9px; font-size: 14px; background: #fff;
     }
 
     .cart-item {
@@ -222,14 +216,14 @@
     }
     .qty-box { display: flex; align-items: center; gap: 8px; }
     .qty-btn {
-      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
-      background: #f9fafb; font-weight: 800; cursor: pointer;
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+      background: #f9fafb; font-weight: 800; cursor: pointer; font-size: 15px;
     }
 
-    .summary-row { display: flex; justify-content: space-between; font-size: 13.5px; padding: 4px 0; }
-    .summary-total { font-size: 16px; font-weight: 800; color: var(--green); border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 6px; }
+    .summary-row { display: flex; justify-content: space-between; font-size: 14px; padding: 4px 0; }
+    .summary-total { font-size: 16.5px; font-weight: 800; color: var(--green); border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 6px; }
 
-    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .pill-yellow { background: #fef9c3; color: #a16207; }
     .pill-blue { background: #dbeafe; color: #1d4ed8; }
     .pill-green { background: #dcfce7; color: #15803d; }
@@ -240,8 +234,23 @@
       padding: 12px; margin: 10px 0; text-align: center;
     }
     .pix-code {
-      font-family: monospace; font-size: 12px; background: #fff; padding: 8px;
+      font-family: monospace; font-size: 12.5px; background: #fff; padding: 8px;
       border-radius: 8px; border: 1px solid var(--border); word-break: break-all; margin: 8px 0;
+    }
+
+    .eta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .eta-line strong {
+      color: var(--blue);
+      font-weight: 800;
     }
 
     .progress-wrap {
@@ -252,17 +261,16 @@
       transition: width 0.6s linear;
     }
 
-    #deliveryMap { width: 100%; height: 210px; border-radius: 12px; border: 1px solid var(--border); margin-top: 10px; background: #e5e7eb; }
+    #deliveryMap { width: 100%; height: 220px; border-radius: 12px; border: 1px solid var(--border); margin-top: 10px; background: #e5e7eb; }
 
     .toast {
       position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
       background: #111827; color: #fff; padding: 10px 16px; border-radius: 10px;
-      font-size: 13px; font-weight: 600; display: none; z-index: 300; max-width: 92vw; text-align: center;
+      font-size: 13.5px; font-weight: 600; display: none; z-index: 300; max-width: 92vw; text-align: center;
     }
 
-    /* Recibo térmico */
     .receipt-paper {
-      font-family: 'Courier New', monospace; font-size: 12.5px; line-height: 1.45;
+      font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.45;
       background: #fffdf5; border: 1px dashed #9ca3af; padding: 14px; border-radius: 8px;
       white-space: pre-wrap; color: #111;
     }
@@ -278,7 +286,6 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- TOPO + ABAS FIXOS -->
     <div class="fixed-header">
       <header class="topbar">
         <img id="storeLogo" class="store-cover-img" src="food.png" alt="Capa do restaurante" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80'">
@@ -300,9 +307,7 @@
       </nav>
     </div>
 
-    <!-- CONTEÚDO COM ROLAGEM EXCLUSIVA -->
     <main class="scroll-area" id="scrollArea">
-      <!-- CARDÁPIO / BEBIDAS -->
       <section class="section active" id="tab-cardapio">
         <div class="catalog-switch">
           <button class="switch-pill-btn active" id="btnSwitchMenu" onclick="switchCatalogView('pratos')">
@@ -324,10 +329,9 @@
         </div>
       </section>
 
-      <!-- AVALIAÇÕES -->
       <section class="section" id="tab-avaliacoes">
         <div class="card">
-          <strong style="font-size:14px;">Avaliar seu pedido</strong>
+          <strong style="font-size:15px;">Avaliar seu pedido</strong>
           <form onsubmit="submitReview(event)" style="margin-top:10px;">
             <div class="form-group"><input id="revCode" placeholder="Código do pedido (opcional)"></div>
             <div class="form-group"><input id="revName" placeholder="Seu nome" required></div>
@@ -347,14 +351,13 @@
         <div id="reviewsList"></div>
       </section>
 
-      <!-- INFO -->
       <section class="section" id="tab-info">
         <div class="card">
-          <h3 style="font-size:15px;margin-bottom:8px;">Informações da Loja</h3>
-          <p style="font-size:13.5px;margin-bottom:6px;"><i class="fa-solid fa-location-dot" style="color:var(--red);width:18px;"></i> <span id="infoAddress">São Luís / MA</span></p>
-          <p style="font-size:13.5px;margin-bottom:6px;"><i class="fa-brands fa-whatsapp" style="color:var(--green);width:18px;"></i> <span id="infoPhone">(98) 98574-2880</span></p>
-          <p style="font-size:13.5px;margin-bottom:6px;"><i class="fa-solid fa-motorcycle" style="color:var(--blue);width:18px;"></i> Taxa de entrega: <strong id="infoFee">R$ 5,00</strong></p>
-          <p style="font-size:13.5px;"><i class="fa-solid fa-clock" style="color:var(--yellow);width:18px;"></i> Horário: <strong id="infoHours">Consulte disponibilidade</strong></p>
+          <h3 style="font-size:16px;margin-bottom:8px;">Informações da Loja</h3>
+          <p style="font-size:14px;margin-bottom:6px;"><i class="fa-solid fa-location-dot" style="color:var(--red);width:18px;"></i> <span id="infoAddress">São Luís / MA</span></p>
+          <p style="font-size:14px;margin-bottom:6px;"><i class="fa-brands fa-whatsapp" style="color:var(--green);width:18px;"></i> <span id="infoPhone">(98) 98574-2880</span></p>
+          <p style="font-size:14px;margin-bottom:6px;"><i class="fa-solid fa-motorcycle" style="color:var(--blue);width:18px;"></i> Taxa de entrega: <strong id="infoFee">R$ 5,00</strong></p>
+          <p style="font-size:14px;"><i class="fa-solid fa-clock" style="color:var(--yellow);width:18px;"></i> Horário: <strong id="infoHours">Consulte disponibilidade</strong></p>
         </div>
         <button class="btn btn-green" style="width:100%;" onclick="openWhatsAppGeneral()">
           <i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
@@ -362,9 +365,8 @@
       </section>
     </main>
 
-    <!-- BARRA FLUTUANTE DO CARRINHO -->
     <div class="cart-bar" id="cartBar" onclick="openCartModal()">
-      <div><strong id="cartBarQty">0 itens</strong> · <span style="font-size:12px;">Ver carrinho</span></div>
+      <div><strong id="cartBarQty">0 itens</strong> · <span style="font-size:12.5px;">Ver carrinho</span></div>
       <strong id="cartBarTotal">R$ 0,00</strong>
     </div>
   </div>
@@ -383,7 +385,7 @@
     </div>
   </div>
 
-  <!-- MODAL: ETAPA 1 — RESUMO DO PEDIDO -->
+  <!-- MODAL: ETAPA 1 — RESUMO -->
   <div class="modal-backdrop" id="summaryModal">
     <div class="modal">
       <div class="modal-header"><span>1. Resumo do Pedido</span><button class="btn btn-light btn-sm" onclick="closeModal('summaryModal')">X</button></div>
@@ -413,22 +415,22 @@
     </div>
   </div>
 
-  <!-- MODAL: ETAPA 2 — PAGAMENTO PIX (AGUARDANDO CONFIRMAÇÃO DO ADM) -->
+  <!-- MODAL: ETAPA 2 — PAGAMENTO PIX -->
   <div class="modal-backdrop" id="paymentModal">
     <div class="modal">
       <div class="modal-header"><span>2. Pagamento do Pedido</span><button class="btn btn-light btn-sm" onclick="closeModal('paymentModal')">X</button></div>
       <div class="modal-body" style="text-align:center;">
-        <p style="font-size:13px;color:var(--muted);">Pedido <strong id="payOrderCode">-</strong></p>
+        <p style="font-size:13.5px;color:var(--muted);">Pedido <strong id="payOrderCode">-</strong></p>
         <h2 id="payOrderTotal" style="color:var(--green);margin:6px 0;">R$ 0,00</h2>
         <span class="pill pill-yellow" id="payStatusBadge"><i class="fa-solid fa-clock"></i> Aguardando confirmação do Pix</span>
 
         <div class="pix-box" id="pixArea">
-          <p style="font-size:12.5px;font-weight:700;color:var(--green);">Chave Pix Copia e Cola</p>
+          <p style="font-size:13px;font-weight:700;color:var(--green);">Chave Pix Copia e Cola</p>
           <div class="pix-code" id="pixKeyText">Chave não configurada</div>
           <button class="btn btn-green btn-sm" onclick="copyPix()"><i class="fa-solid fa-copy"></i> Copiar Chave Pix</button>
         </div>
 
-        <p style="font-size:12.5px;color:var(--muted);margin-top:8px;">
+        <p style="font-size:13px;color:var(--muted);margin-top:8px;">
           Assim que o administrador confirmar o pagamento no painel, esta tela sairá automaticamente para o acompanhamento do pedido.
         </p>
       </div>
@@ -439,7 +441,7 @@
     </div>
   </div>
 
-  <!-- MODAL: ETAPA 3 — RASTREIO EM TEMPO REAL + MINI MAPA -->
+  <!-- MODAL: ETAPA 3 — RASTREIO EM TEMPO REAL -->
   <div class="modal-backdrop" id="trackModal">
     <div class="modal">
       <div class="modal-header"><span>Acompanhar Pedido</span><button class="btn btn-light btn-sm" onclick="closeModal('trackModal')">X</button></div>
@@ -452,17 +454,16 @@
         <div id="trackContent" style="display:none;">
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <div><small style="color:var(--muted);">Pedido</small><br><strong id="trkCode">-</strong></div>
+              <div><small style="color:var(--muted);">Pedido</small><br><strong id="trkCode" style="font-size:16px;">-</strong></div>
               <span class="pill pill-yellow" id="trkStatus">-</span>
             </div>
-            <p style="font-size:12.5px;color:var(--muted);margin-top:8px;" id="trkItems"></p>
-            <p style="font-size:13.5px;font-weight:800;color:var(--green);margin-top:4px;" id="trkTotal"></p>
+            <p style="font-size:13px;color:var(--muted);margin-top:8px;" id="trkItems"></p>
+            <p style="font-size:14.5px;font-weight:800;color:var(--green);margin-top:4px;" id="trkTotal"></p>
 
-            <!-- Barra de carregamento + Mini Mapa quando "Saiu para entrega" -->
             <div id="deliveryTrackerBox" style="display:none;margin-top:12px;">
-              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
-                <span><i class="fa-solid fa-motorcycle" style="color:var(--blue);"></i> Entregador a caminho!</span>
-                <span id="etaLabel">Estimativa: 25 min</span>
+              <div class="eta-line">
+                <span><i class="fa-solid fa-motorcycle" style="color:var(--blue);"></i> Entregador a caminho</span>
+                <strong id="etaPrediction">- previsão de chegada: --:--h</strong>
               </div>
               <div class="progress-wrap"><div class="progress-bar" id="etaProgress"></div></div>
               <div id="deliveryMap"></div>
@@ -474,7 +475,7 @@
             <button class="btn btn-light btn-sm" style="flex:1;" onclick="openReceiptModal()"><i class="fa-solid fa-receipt"></i> Recibo</button>
           </div>
         </div>
-        <p id="trackEmpty" style="text-align:center;color:var(--muted);font-size:13px;padding:18px 0;">Nenhum pedido ativo no momento.</p>
+        <p id="trackEmpty" style="text-align:center;color:var(--muted);font-size:13.5px;padding:18px 0;">Nenhum pedido ativo no momento.</p>
       </div>
     </div>
   </div>
@@ -502,6 +503,8 @@
     } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
     const WHATSAPP_TARGET = '5598985742880';
+    const DELIVERY_DURATION_MS = 30 * 60 * 1000; // 30:00 min
+
     let storeConfig = {
       name: 'Restaurante Sabor Caseiro',
       phone: '(98) 98574-2880',
@@ -530,7 +533,6 @@
     };
     window.closeModal = id => document.getElementById(id).classList.remove('open');
 
-    // Abas principais
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -541,7 +543,6 @@
       });
     });
 
-    // Alternância larga entre Cardápio e Bebidas acima da seção
     window.switchCatalogView = view => {
       const isMenu = view === 'pratos';
       document.getElementById('btnSwitchMenu').classList.toggle('active', isMenu);
@@ -551,7 +552,6 @@
       document.getElementById('scrollArea').scrollTop = 0;
     };
 
-    // Checagem de horário automático (se configurado no ADM)
     function updateStoreAvailability() {
       const badge = document.getElementById('storeStatusBadge');
       const hoursEl = document.getElementById('infoHours');
@@ -561,9 +561,7 @@
         const cur = now.getHours() * 60 + now.getMinutes();
         const [oh, om] = storeConfig.openTime.split(':').map(Number);
         const [ch, cm] = storeConfig.closeTime.split(':').map(Number);
-        const openMin = oh * 60 + (om || 0);
-        const closeMin = ch * 60 + (cm || 0);
-        const isOpen = cur >= openMin && cur <= closeMin;
+        const isOpen = cur >= (oh * 60 + (om || 0)) && cur <= (ch * 60 + (cm || 0));
         badge.className = 'store-status ' + (isOpen ? 'status-open' : 'status-closed');
         badge.innerHTML = `<i class="fa-solid fa-circle" style="font-size:7px;"></i> ${isOpen ? 'Aberto' : 'Fechado'}`;
       } else {
@@ -573,7 +571,6 @@
       }
     }
 
-    // Render Cardápio e Bebidas
     function renderCatalog() {
       const card = item => `
         <div class="item-card">
@@ -596,7 +593,6 @@
       document.getElementById('drinksList').innerHTML = bebidas.map(card).join('') || '<p style="color:var(--muted);font-size:13px;">Nenhuma bebida disponível.</p>';
     }
 
-    // Carrinho
     function saveCart() {
       localStorage.setItem('sc_cart', JSON.stringify(cart));
       const qty = cart.reduce((s, i) => s + i.qty, 0);
@@ -627,8 +623,8 @@
       document.getElementById('cartItemsBody').innerHTML = cart.map((c, idx) => `
         <div class="cart-item">
           <div style="flex:1;min-width:0;">
-            <strong style="font-size:13.5px;">${c.name}</strong>
-            <div style="font-size:12px;color:var(--green);font-weight:700;">${fmt(c.price * c.qty)}</div>
+            <strong style="font-size:14px;">${c.name}</strong>
+            <div style="font-size:12.5px;color:var(--green);font-weight:700;">${fmt(c.price * c.qty)}</div>
           </div>
           <div class="qty-box">
             <button class="qty-btn" onclick="window.changeQty(${idx}, -1)">-</button>
@@ -649,7 +645,6 @@
       window.openCartModal();
     };
 
-    // ETAPA 1 — Resumo
     window.openSummaryModal = () => {
       if (!cart.length) return showToast('Adicione itens primeiro.');
       closeModal('cartModal');
@@ -675,7 +670,6 @@
       }, () => { st.textContent = 'Permissão negada. Informe o endereço manualmente.'; });
     };
 
-    // ETAPA 2 — Criar pedido compatível com as regras do Firestore
     window.proceedToPayment = async () => {
       const payBtn = document.getElementById('btnGoPayment');
       if (payBtn.disabled) return;
@@ -750,7 +744,23 @@
       showToast('Chave Pix copiada!');
     };
 
-    // Rastreio em tempo real + transição automática do Pix
+    function getOutForDeliveryDate(order) {
+      const ts = order?.outForDeliveryAt;
+      if (ts?.toDate) return ts.toDate();
+      if (ts) return new Date(ts);
+      const saved = localStorage.getItem(`sc_ofd_${order.id}`);
+      if (saved) return new Date(Number(saved));
+      const fallback = new Date();
+      localStorage.setItem(`sc_ofd_${order.id}`, String(fallback.getTime()));
+      return fallback;
+    }
+
+    function formatHourMin(date) {
+      const hh = String(date.getHours()).padStart(2, '0');
+      const mm = String(date.getMinutes()).padStart(2, '0');
+      return `${hh}:${mm}h`;
+    }
+
     function watchOrder(id, fromPayment = false) {
       if (!id) return;
       if (orderUnsub) orderUnsub();
@@ -789,16 +799,20 @@
       const box = document.getElementById('deliveryTrackerBox');
       if (o.status === 'Saiu para entrega') {
         box.style.display = 'block';
-        initMiniMapAndProgress(o);
+        initMiniMapAndEta(o);
       } else {
         box.style.display = 'none';
         if (etaInterval) clearInterval(etaInterval);
       }
     }
 
-    function initMiniMapAndProgress(o) {
+    function initMiniMapAndEta(o) {
       const start = [-2.5675, -44.2286];
       const dest = o.coords ? [o.coords.lat, o.coords.lng] : [-2.5590, -44.2150];
+      const departedAt = getOutForDeliveryDate(o);
+      const arrivalAt = new Date(departedAt.getTime() + DELIVERY_DURATION_MS);
+
+      document.getElementById('etaPrediction').textContent = `- previsão de chegada: ${formatHourMin(arrivalAt)}`;
 
       setTimeout(() => {
         if (!mapInstance) {
@@ -814,20 +828,20 @@
         }
       }, 200);
 
-      let pct = 10;
-      if (etaInterval) clearInterval(etaInterval);
-      etaInterval = setInterval(() => {
-        pct = Math.min(100, pct + 2);
-        document.getElementById('etaProgress').style.width = pct + '%';
-        const minLeft = Math.max(1, Math.round((100 - pct) * 0.25));
-        document.getElementById('etaLabel').textContent = pct >= 100 ? 'Chegando!' : `Estimativa: ~${minLeft} min`;
+      const updateProgress = () => {
+        const elapsed = Date.now() - departedAt.getTime();
+        const pct = Math.max(0, Math.min(100, (elapsed / DELIVERY_DURATION_MS) * 100));
+        document.getElementById('etaProgress').style.width = pct.toFixed(1) + '%';
         if (riderMarker) {
           const lat = start[0] + (dest[0] - start[0]) * (pct / 100);
           const lng = start[1] + (dest[1] - start[1]) * (pct / 100);
           riderMarker.setLatLng([lat, lng]);
         }
-        if (pct >= 100) clearInterval(etaInterval);
-      }, 1500);
+      };
+
+      updateProgress();
+      if (etaInterval) clearInterval(etaInterval);
+      etaInterval = setInterval(updateProgress, 1000);
     }
 
     window.openTrackModal = () => {
@@ -846,7 +860,6 @@
       showToast('Link de rastreio copiado!');
     };
 
-    // Recibo Térmico & WhatsApp
     function buildReceiptText() {
       const o = activeOrderData;
       if (!o) return 'Nenhum pedido ativo.';
@@ -875,7 +888,6 @@ Rastreio: ${location.origin}${location.pathname}?pedido=${o.id}`;
       window.open(`https://wa.me/${WHATSAPP_TARGET}`, '_blank');
     };
 
-    // Avaliações (inclui orderId para atender às regras do Firestore)
     window.submitReview = async e => {
       e.preventDefault();
       try {
@@ -895,7 +907,6 @@ Rastreio: ${location.origin}${location.pathname}?pedido=${o.id}`;
       }
     };
 
-    // Listeners iniciais do Firestore
     onSnapshot(doc(db, 'config', 'store'), snap => {
       if (snap.exists()) storeConfig = { ...storeConfig, ...snap.data() };
       document.getElementById('storeName').textContent = storeConfig.name;
@@ -916,13 +927,12 @@ Rastreio: ${location.origin}${location.pathname}?pedido=${o.id}`;
       document.getElementById('reviewsList').innerHTML = list.map(r => `
         <div class="card">
           <div style="display:flex;justify-content:space-between;"><strong>${r.clientName || 'Cliente'}</strong><span style="color:var(--yellow);">${'★'.repeat(r.stars || 5)}</span></div>
-          <p style="font-size:13px;color:var(--muted);margin-top:4px;">${r.comment || ''}</p>
+          <p style="font-size:13.5px;color:var(--muted);margin-top:4px;">${r.comment || ''}</p>
         </div>`).join('') || '<p style="text-align:center;color:var(--muted);font-size:13px;">Sem avaliações ainda.</p>';
     }, () => {
       document.getElementById('reviewsList').innerHTML = '<p style="text-align:center;color:var(--muted);font-size:13px;">Avaliações visíveis no painel administrativo.</p>';
     });
 
-    // Abre rastreio direto se vier por link ?pedido=ID
     const params = new URLSearchParams(location.search);
     if (params.get('pedido')) {
       activeOrderId = params.get('pedido');
