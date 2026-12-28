@@ -106,7 +106,7 @@
       <div>
         <h1 class="store-title" id="storeName">Restaurante Sabor Caseiro</h1>
         <div class="store-meta">
-          <span><i class="fa-solid fa-star" style="color:#f59e0b;"></i> <strong id="avgRating">4,8</strong> (<span id="ratingCount">530</span> avaliações)</span>
+          <span><i class="fa-solid fa-star" style="color:#f59e0b;"></i> <strong id="avgRating">4,8</strong> (<span id="ratingCount"> 470 </span> avaliações)</span>
           <span>•</span>
           <span id="storeTime"><i class="fa-regular fa-clock"></i> 30-40 min • Entrega</span>
         </div>
@@ -126,7 +126,7 @@
       <div id="drinksList"></div>
     </main>
 
-    <section class="section" id="tabReviews"><div id="reviewsList"></div></section>
+    <section class="section" id="tabReviews"><div id="reviewsList"> Lucia - entrega rápida! -⭐⭐⭐⭐</div></section>
 
     <section class="section" id="tabInfo">
       <div class="info-card"><strong>Endereço:</strong> <span id="infoAddress">Cid. Operária - São Luís/MA</span></div>
@@ -167,7 +167,7 @@
 
         <div class="summary-box">
           <div class="summary-line"><span>Subtotal</span><span id="sumSub">R$ 0,00</span></div>
-          <div class="summary-line"><span>Entrega</span><span id="sumFee">R$ 5,00</span></div>
+          <div class="summary-line"><span>Entrega</span><span id="sumFee">R$ 0,00</span></div>
           <div class="summary-total"><span>Total</span><span id="sumTotal">R$ 0,00</span></div>
         </div>
 
@@ -219,7 +219,7 @@
     const WHATSAPP_DESTINO = '5598985742880';
     const ACTIVE_ORDER_KEY = 'sabor_caseiro_active_order_id';
 
-    let config = { name: 'Restaurante Sabor Caseiro', phone: '(98) 98574-2880', address: 'Cid. Operária - São Luís/MA', time: '30-40 min', fee: 5.00, pix: '', logo: 'food.png' };
+    let config = { name: 'Restaurante Sabor Caseiro', phone: '(98) 98574-2880', address: 'Cid. Operária - São Luís/MA', time: '30-40 min', fee: 0.00, pix: '', logo: 'food.png' };
     let dishes = [], drinks = [], cart = [];
     let locationLink = '', lastWhatsAppUrl = '', lastOrderMeta = null, selectedStars = 5;
     let unsubOrder = null;
