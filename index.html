@@ -101,20 +101,24 @@
     }
     .tab-btn.active { color: var(--red); border-bottom-color: var(--red); }
 
+    .catalog-switch-wrap {
+      padding: 10px 14px;
+      background: #f9fafb;
+      border-top: 1px solid var(--border);
+    }
     .catalog-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
     }
     .switch-pill-btn {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
       background: #fff;
       color: var(--text);
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -205,9 +209,26 @@
 
     .form-group { margin-bottom: 11px; }
     .form-group label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .req { color: var(--red); }
     input, select, textarea {
       width: 100%; padding: 10px 12px; border: 1px solid var(--border);
       border-radius: 9px; font-size: 14px; background: #fff;
+    }
+
+    .gps-box {
+      border: 1.5px dashed #cbd5e1;
+      background: #f9fafb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .gps-box.ok {
+      border-color: var(--green);
+      background: #f0fdf4;
+    }
+    .gps-box.err {
+      border-color: var(--red);
+      background: #fef2f2;
     }
 
     .cart-item {
@@ -306,10 +327,8 @@
         <button class="tab-btn" data-tab="avaliacoes"><i class="fa-solid fa-star"></i> Avaliações</button>
         <button class="tab-btn" data-tab="info"><i class="fa-solid fa-circle-info"></i> Info</button>
       </nav>
-    </div>
 
-    <main class="scroll-area" id="scrollArea">
-      <section class="section active" id="tab-cardapio">
+      <div class="catalog-switch-wrap" id="catalogSwitchWrap">
         <div class="catalog-switch">
           <button class="switch-pill-btn active" id="btnSwitchMenu" onclick="switchCatalogView('pratos')">
             <i class="fa-solid fa-utensils"></i> Cardápio
@@ -318,7 +337,11 @@
             <i class="fa-solid fa-wine-glass"></i> Bebidas
           </button>
         </div>
+      </div>
+    </div>
 
+    <main class="scroll-area" id="scrollArea">
+      <section class="section active" id="tab-cardapio">
         <div id="viewPratos">
           <div class="section-title">Pratos do Dia</div>
           <div id="menuList"><p style="color:var(--muted);font-size:13px;">Carregando cardápio...</p></div>
@@ -392,16 +415,21 @@
       <div class="modal-header"><span>1. Resumo do Pedido</span><button class="btn btn-light btn-sm" onclick="closeModal('summaryModal')">X</button></div>
       <div class="modal-body">
         <div class="card" style="background:#f9fafb;" id="summaryItemsPreview"></div>
-        <div class="form-group"><label>Seu Nome</label><input id="custName" required placeholder="Nome completo"></div>
-        <div class="form-group"><label>WhatsApp / Telefone</label><input id="custPhone" required placeholder="(98) 9xxxx-xxxx"></div>
-        <div class="form-group"><label>Endereço de Entrega</label><textarea id="custAddress" rows="2" required placeholder="Rua, número, bairro, ponto de referência"></textarea></div>
-        <button type="button" class="btn btn-light btn-sm" onclick="captureGPS()" style="margin-bottom:10px;">
-          <i class="fa-solid fa-location-crosshairs"></i> Usar minha localização (GPS)
-        </button>
-        <small id="gpsStatus" style="display:block;color:var(--muted);margin-bottom:10px;"></small>
+        <div class="form-group"><label>Seu Nome <span class="req">*</span></label><input id="custName" required placeholder="Nome completo"></div>
+        <div class="form-group"><label>WhatsApp / Telefone <span class="req">*</span></label><input id="custPhone" required placeholder="(98) 9xxxx-xxxx"></div>
+        <div class="form-group"><label>Endereço de Entrega <span class="req">*</span></label><textarea id="custAddress" rows="2" required placeholder="Rua, número, bairro, ponto de referência"></textarea></div>
+
+        <div class="gps-box" id="gpsBox">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:13px;"><i class="fa-solid fa-location-crosshairs" style="color:var(--red);"></i> Localização exata (GPS) <span class="req">*</span></strong>
+            <button type="button" class="btn btn-blue btn-sm" onclick="captureGPS()">Capturar GPS</button>
+          </div>
+          <small id="gpsStatus" style="display:block;color:var(--muted);margin-top:6px;">Obrigatório para a entrega ser realizada com sucesso.</small>
+        </div>
+
         <div class="form-group">
-          <label>Forma de Pagamento</label>
-          <select id="custPay">
+          <label>Forma de Pagamento <span class="req">*</span></label>
+          <select id="custPay" required>
             <option value="Pix">Pix</option>
             <option value="Dinheiro">Dinheiro (na entrega)</option>
             <option value="Cartão">Cartão (na entrega)</option>
@@ -539,7 +567,9 @@
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
         btn.classList.add('active');
-        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        const tab = btn.dataset.tab;
+        document.getElementById('tab-' + tab).classList.add('active');
+        document.getElementById('catalogSwitchWrap').style.display = tab === 'cardapio' ? 'block' : 'none';
         document.getElementById('scrollArea').scrollTop = 0;
       });
     });
@@ -646,6 +676,16 @@
       window.openCartModal();
     };
 
+    function syncGpsUi(state, text) {
+      const box = document.getElementById('gpsBox');
+      const st = document.getElementById('gpsStatus');
+      box.classList.remove('ok', 'err');
+      if (state === 'ok') box.classList.add('ok');
+      if (state === 'err') box.classList.add('err');
+      st.textContent = text;
+      st.style.color = state === 'ok' ? '#15803d' : state === 'err' ? '#b91c1c' : 'var(--muted)';
+    }
+
     window.openSummaryModal = () => {
       if (!cart.length) return showToast('Adicione itens primeiro.');
       closeModal('cartModal');
@@ -655,6 +695,11 @@
         `<div class="summary-row"><span>${c.qty}x ${c.name}</span><strong>${fmt(c.price * c.qty)}</strong></div>`
       ).join('') + `<div class="summary-row"><span>Taxa entrega</span><strong>${fmt(fee)}</strong></div>`;
       document.getElementById('summaryTotalVal').textContent = fmt(sub + fee);
+      if (userCoords) {
+        syncGpsUi('ok', `Localização confirmada (${userCoords.lat.toFixed(5)}, ${userCoords.lng.toFixed(5)})`);
+      } else {
+        syncGpsUi('idle', 'Obrigatório para a entrega ser realizada com sucesso.');
+      }
       const payBtn = document.getElementById('btnGoPayment');
       payBtn.disabled = false;
       payBtn.textContent = 'Ir para Pagamento';
@@ -662,13 +707,28 @@
     };
 
     window.captureGPS = () => {
-      const st = document.getElementById('gpsStatus');
-      if (!navigator.geolocation) { st.textContent = 'GPS não suportado neste navegador.'; return; }
-      st.textContent = 'Capturando localização...';
-      navigator.geolocation.getCurrentPosition(pos => {
-        userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-        st.textContent = `Localização capturada (${userCoords.lat.toFixed(4)}, ${userCoords.lng.toFixed(4)})`;
-      }, () => { st.textContent = 'Permissão negada. Informe o endereço manualmente.'; });
+      if (!navigator.geolocation) {
+        syncGpsUi('err', 'GPS não suportado neste navegador.');
+        return;
+      }
+      syncGpsUi('idle', 'Capturando localização exata...');
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          userCoords = {
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude,
+            accuracy: Math.round(pos.coords.accuracy || 0)
+          };
+          syncGpsUi('ok', `Localização confirmada (${userCoords.lat.toFixed(5)}, ${userCoords.lng.toFixed(5)} • ±${userCoords.accuracy}m)`);
+          showToast('Localização GPS capturada!');
+        },
+        () => {
+          userCoords = null;
+          syncGpsUi('err', 'Permissão negada ou GPS desligado. Ative a localização e toque em Capturar GPS.');
+          showToast('Ative o GPS para continuar.');
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+      );
     };
 
     window.proceedToPayment = async () => {
@@ -679,7 +739,14 @@
       const phone = document.getElementById('custPhone').value.trim();
       const address = document.getElementById('custAddress').value.trim();
       const pay = document.getElementById('custPay').value;
-      if (!name || !phone || !address) return showToast('Preencha nome, telefone e endereço.');
+
+      if (!name) return showToast('Preencha o seu nome.');
+      if (phone.replace(/\D/g, '').length < 8) return showToast('Informe um WhatsApp / telefone válido.');
+      if (address.length < 5) return showToast('Preencha o endereço completo de entrega.');
+      if (!userCoords || typeof userCoords.lat !== 'number' || typeof userCoords.lng !== 'number') {
+        syncGpsUi('err', 'Localização obrigatória! Toque em "Capturar GPS" antes de prosseguir.');
+        return showToast('Capture a localização exata (GPS) para continuar.');
+      }
 
       payBtn.disabled = true;
       payBtn.textContent = 'Enviando pedido...';
@@ -712,7 +779,7 @@
           pay,
           paymentStatus: pay === 'Pix' ? 'pending_pix' : 'on_delivery',
           status: initialStatus,
-          coords: userCoords || null,
+          coords: userCoords,
           createdAt: serverTimestamp()
         });
 
@@ -907,12 +974,14 @@
       const lines = buildOrderItemLines(o).map(i => `  - ${i}`).join('\n') || '  - Sem itens';
       const subtotal = o.subtotal ?? Math.max(0, Number(o.total || 0) - Number(o.deliveryFee || 0));
       const fee = o.deliveryFee ?? Number(storeConfig.fee || 0);
+      const gpsLine = o.coords ? `${Number(o.coords.lat).toFixed(5)}, ${Number(o.coords.lng).toFixed(5)}` : 'Não informado';
       return [
         `*** ${String(storeConfig.name || 'RESTAURANTE SABOR CASEIRO').toUpperCase()} ***`,
         `Pedido: ${o.orderCode || o.id}`,
         `Cliente: ${o.clientName || '-'}`,
         `Tel: ${o.phone || '-'}`,
         `End: ${o.address || '-'}`,
+        `GPS: ${gpsLine}`,
         '--------------------------------',
         'Itens:',
         lines,
