@@ -59,7 +59,7 @@
     .topbar {
       position: relative;
       color: #fff;
-      min-height: 122px;
+      min-height: 118px;
       padding: 14px 16px;
       display: flex;
       align-items: flex-end;
@@ -82,7 +82,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(179, 14, 28, 0.45) 0%, rgba(23, 23, 23, 0.84) 100%);
+      background: linear-gradient(180deg, rgba(179, 14, 28, 0.45) 0%, rgba(23, 23, 23, 0.85) 100%);
       z-index: 1;
     }
 
@@ -103,6 +103,14 @@
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
     }
 
+    .store-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
     .store-status {
       display: inline-flex;
       align-items: center;
@@ -111,7 +119,6 @@
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
-      margin-top: 6px;
     }
 
     .status-open {
@@ -124,20 +131,35 @@
       color: #b91c1c;
     }
 
-    .btn-icon-top {
+    .hours-chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #f9fafb;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .top-actions {
       position: relative;
       z-index: 2;
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-icon-top {
       background: rgba(0, 0, 0, 0.35);
       border: 1px solid rgba(255, 255, 255, 0.28);
       color: #fff;
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       cursor: pointer;
       display: grid;
       place-items: center;
-      font-size: 17px;
-      flex-shrink: 0;
+      font-size: 16px;
       backdrop-filter: blur(4px);
     }
 
@@ -150,7 +172,7 @@
     .tab-btn {
       border: none;
       background: transparent;
-      padding: 12px 6px;
+      padding: 11px 6px;
       font-size: 13px;
       font-weight: 700;
       color: var(--muted);
@@ -168,7 +190,7 @@
     }
 
     .catalog-switch-wrap {
-      padding: 10px 14px;
+      padding: 9px 14px;
       background: #f9fafb;
       border-top: 1px solid var(--border);
     }
@@ -181,12 +203,12 @@
 
     .switch-pill-btn {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
       background: #fff;
       color: var(--text);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -216,6 +238,153 @@
 
     .section.active {
       display: block;
+    }
+
+    .loyalty-strip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+
+    .metric-cell {
+      padding: 8px 6px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .metric-cell:last-child {
+      border-right: none;
+    }
+
+    .metric-cell strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .metric-cell span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .loyalty-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .login-link-btn {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .benefits-chip {
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .promo-carousel {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #111827;
+      margin-bottom: 14px;
+      aspect-ratio: 16 / 9;
+      max-height: 230px;
+    }
+
+    .promo-slides {
+      display: flex;
+      height: 100%;
+      transition: transform 0.45s ease;
+    }
+
+    .promo-slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .promo-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .promo-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 14px 14px 24px;
+      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.82));
+      color: #fff;
+    }
+
+    .promo-caption strong {
+      font-size: 14px;
+      display: block;
+    }
+
+    .promo-caption small {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .promo-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 3;
+    }
+
+    .promo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+    }
+
+    .promo-dot.active {
+      width: 20px;
+      background: #fff;
     }
 
     .section-title {
@@ -368,9 +537,9 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: #fff;
+      background: rgba(0, 0, 0, 0.45);
       z-index: 100;
-      align-items: stretch;
+      align-items: flex-end;
       justify-content: center;
     }
 
@@ -382,12 +551,17 @@
       background: #fff;
       width: 100%;
       max-width: 600px;
-      height: 100dvh;
-      max-height: 100dvh;
-      border-radius: 0;
+      height: 92dvh;
+      max-height: 92dvh;
+      border-radius: 18px 18px 0 0;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+    }
+
+    .modal.compact {
+      height: auto;
+      max-height: 85dvh;
     }
 
     .modal-header {
@@ -440,6 +614,22 @@
       border-radius: 9px;
       font-size: 14px;
       background: #fff;
+    }
+
+    .phone-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ddi-badge {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #f9fafb;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     .gps-box {
@@ -658,14 +848,22 @@
         <div class="brand-row">
           <div class="brand-info">
             <h1 id="storeName">Restaurante Sabor Caseiro</h1>
-            <span id="storeStatusBadge" class="store-status status-open">
-              <i class="fa-solid fa-circle" style="font-size:7px;"></i> Aberto
-            </span>
+            <div class="store-meta-line">
+              <span id="storeStatusBadge" class="store-status status-open">
+                <i class="fa-solid fa-circle" style="font-size:7px;"></i> Aberto
+              </span>
+              <span class="hours-chip" id="storeHoursBadge">11:00h às 13:30h</span>
+            </div>
           </div>
         </div>
-        <button class="btn-icon-top" title="Acompanhar Pedido" onclick="openTrackModal()">
-          <i class="fa-solid fa-motorcycle"></i>
-        </button>
+        <div class="top-actions">
+          <button class="btn-icon-top" title="Minha Conta e Pontos" onclick="openCustomerLoginModal()">
+            <i class="fa-solid fa-user"></i>
+          </button>
+          <button class="btn-icon-top" title="Acompanhar Pedido" onclick="openTrackModal()">
+            <i class="fa-solid fa-motorcycle"></i>
+          </button>
+        </div>
       </header>
 
       <nav class="tabs">
@@ -688,6 +886,36 @@
 
     <main class="scroll-area" id="scrollArea">
       <section class="section active" id="tab-cardapio">
+        <div class="loyalty-strip">
+          <div class="metrics-grid">
+            <div class="metric-cell">
+              <strong id="loyaltyRateText">R$ 1 = 1 ponto</strong>
+              <span>Fidelidade</span>
+            </div>
+            <div class="metric-cell">
+              <strong id="deliveryRangeText">Entrega rápida</strong>
+              <span>Previsão</span>
+            </div>
+            <div class="metric-cell">
+              <strong id="feeMetricText">R$ 5,00</strong>
+              <span>Taxa entrega</span>
+            </div>
+          </div>
+          <div class="loyalty-actions">
+            <button class="login-link-btn" id="customerSessionBtn" onclick="openCustomerLoginModal()">
+              <i class="fa-solid fa-right-to-bracket"></i> Fazer login &gt;
+            </button>
+            <button class="benefits-chip" onclick="openBenefitsModal()">
+              <i class="fa-solid fa-gift"></i> <span id="benefitsPointsText">0 pts • Benefícios</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="promo-carousel" id="promoCarousel" aria-label="Destaques e promoções">
+          <div class="promo-slides" id="promoSlides"></div>
+          <div class="promo-dots" id="promoDots"></div>
+        </div>
+
         <div id="viewPratos">
           <div class="section-title">Pratos do Dia</div>
           <div id="menuList"><p style="color:var(--muted);font-size:13px;">Carregando cardápio...</p></div>
@@ -737,11 +965,11 @@
           </p>
           <p style="font-size:14px;">
             <i class="fa-solid fa-clock" style="color:var(--yellow);width:18px;"></i>
-            Horário: <strong id="infoHours">Consulte disponibilidade</strong>
+            Horário: <strong id="infoHours">11:00h às 13:30h</strong>
           </p>
         </div>
         <button class="btn btn-green" style="width:100%;" onclick="openWhatsAppGeneral()">
-          <i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
+          <i class="fa-brands fa-whatsapp"></i> Tirar dúvidas no WhatsApp
         </button>
       </section>
     </main>
@@ -749,6 +977,66 @@
     <div class="cart-bar" id="cartBar" onclick="openCartModal()">
       <div><strong id="cartBarQty">0 itens</strong> · <span style="font-size:12.5px;">Ver carrinho</span></div>
       <strong id="cartBarTotal">R$ 0,00</strong>
+    </div>
+  </div>
+
+  <!-- MODAL: LOGIN DO CLIENTE (SEM SENHA) -->
+  <div class="modal-backdrop" id="customerLoginModal">
+    <div class="modal compact">
+      <div class="modal-header">
+        <span id="customerModalTitle">Fazer login</span>
+        <button class="btn btn-light btn-sm" onclick="closeModal('customerLoginModal')">X</button>
+      </div>
+      <div class="modal-body">
+        <div id="customerLoggedCard" class="card" style="display:none;background:#f0fdf4;border-color:#bbf7d0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <strong id="loggedCustomerName">-</strong><br>
+              <small style="color:var(--muted);" id="loggedCustomerPhone">-</small>
+            </div>
+            <span class="pill pill-green" id="loggedCustomerPoints">0 pts</span>
+          </div>
+          <button type="button" class="btn btn-light btn-sm" style="margin-top:10px;width:100%;" onclick="logoutCustomer()">
+            Sair da conta
+          </button>
+        </div>
+
+        <form onsubmit="handleCustomerLogin(event)">
+          <div class="form-group">
+            <label>Nome <span class="req">*</span></label>
+            <input id="loginCustName" required placeholder="Seu nome completo">
+          </div>
+          <div class="form-group">
+            <label>Celular <span class="req">*</span></label>
+            <div class="phone-row">
+              <span class="ddi-badge">🇧🇷 +55</span>
+              <input id="loginCustPhone" required placeholder="Seu número com DDD (ex: 98985742880)">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-green" style="width:100%;">Entrar sem senha</button>
+          <button type="button" class="btn btn-light" style="width:100%;margin-top:8px;" onclick="closeModal('customerLoginModal')">Cancelar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BENEFÍCIOS E PONTOS -->
+  <div class="modal-backdrop" id="benefitsModal">
+    <div class="modal compact">
+      <div class="modal-header">
+        <span>Programa de Pontos</span>
+        <button class="btn btn-light btn-sm" onclick="closeModal('benefitsModal')">X</button>
+      </div>
+      <div class="modal-body">
+        <div class="card" style="text-align:center;">
+          <small style="color:var(--muted);">Seu saldo atual</small>
+          <h2 id="benefitsBalanceBig" style="color:var(--green);margin:6px 0;">0 pontos</h2>
+          <p style="font-size:13px;color:var(--muted);">A cada R$ 1,00 gasto em pedidos, você acumula 1 ponto automaticamente.</p>
+        </div>
+        <button type="button" class="btn btn-red" style="width:100%;" onclick="closeModal('benefitsModal'); openCustomerLoginModal();">
+          Atualizar / Entrar com Nome e Celular
+        </button>
+      </div>
     </div>
   </div>
 
@@ -919,6 +1207,23 @@
 
     const WHATSAPP_TARGET = '5598985742880';
     const DELIVERY_DURATION_MS = 30 * 60 * 1000;
+    const DEFAULT_BANNERS = [
+      {
+        img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=80',
+        title: 'Comida caseira fresquinha',
+        subtitle: 'Pratos preparados na hora com entrega rápida'
+      },
+      {
+        img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80',
+        title: 'Acumule pontos a cada pedido',
+        subtitle: 'R$ 1,00 = 1 ponto na sua conta por Nome e Celular'
+      },
+      {
+        img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=80',
+        title: 'Combos e bebidas geladas',
+        subtitle: 'Confira as opções disponíveis no cardápio'
+      }
+    ];
 
     let storeConfig = {
       name: 'Restaurante Sabor Caseiro',
@@ -927,12 +1232,15 @@
       fee: 5,
       pix: '',
       logo: 'food.png',
-      openTime: '',
-      closeTime: ''
+      openTime: '11:00',
+      closeTime: '13:30',
+      banners: []
     };
 
     let catalog = [];
     let cart = JSON.parse(localStorage.getItem('sc_cart') || '[]');
+    let customerSession = JSON.parse(localStorage.getItem('sc_customer_session') || 'null');
+    let customerUnsub = null;
     let activeOrderId = localStorage.getItem('sc_last_order_id') || '';
     let activeOrderData = null;
     let orderUnsub = null;
@@ -940,8 +1248,11 @@
     let mapInstance = null;
     let riderMarker = null;
     let etaInterval = null;
+    let bannerIndex = 0;
+    let bannerTimer = null;
 
     const fmt = v => 'R$ ' + Number(v || 0).toFixed(2).replace('.', ',');
+    const digitsOnly = v => String(v || '').replace(/\D/g, '');
 
     const showToast = msg => {
       const t = document.getElementById('toast');
@@ -952,6 +1263,152 @@
     };
 
     window.closeModal = id => document.getElementById(id).classList.remove('open');
+
+    function formatHoursLabel() {
+      if (storeConfig.openTime && storeConfig.closeTime) {
+        return `${storeConfig.openTime}h às ${storeConfig.closeTime}h`;
+      }
+      return 'Consulte disponibilidade';
+    }
+
+    function renderCustomerLoyaltyUI() {
+      const pts = Number(customerSession?.points || 0);
+      const btn = document.getElementById('customerSessionBtn');
+      const ptsLabel = document.getElementById('benefitsPointsText');
+      const bigPts = document.getElementById('benefitsBalanceBig');
+      const loggedCard = document.getElementById('customerLoggedCard');
+
+      ptsLabel.textContent = `${pts} ${pts === 1 ? 'pt' : 'pts'} • Benefícios`;
+      bigPts.textContent = `${pts} ${pts === 1 ? 'ponto' : 'pontos'}`;
+
+      if (customerSession?.phoneKey) {
+        btn.innerHTML = `<i class="fa-solid fa-circle-user"></i> ${customerSession.name || 'Cliente'} (${pts} pts)`;
+        loggedCard.style.display = 'block';
+        document.getElementById('loggedCustomerName').textContent = customerSession.name || 'Cliente';
+        document.getElementById('loggedCustomerPhone').textContent = customerSession.phone || customerSession.phoneKey;
+        document.getElementById('loggedCustomerPoints').textContent = `${pts} pts`;
+        document.getElementById('loginCustName').value = customerSession.name || '';
+        document.getElementById('loginCustPhone').value = customerSession.phone || '';
+        if (!document.getElementById('custName').value) document.getElementById('custName').value = customerSession.name || '';
+        if (!document.getElementById('custPhone').value) document.getElementById('custPhone').value = customerSession.phone || '';
+      } else {
+        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Fazer login &gt;';
+        loggedCard.style.display = 'none';
+      }
+    }
+
+    function watchCustomerPoints(phoneKey) {
+      if (customerUnsub) customerUnsub();
+      if (!phoneKey) return;
+      customerUnsub = onSnapshot(doc(db, 'customers', phoneKey), snap => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        customerSession = {
+          phoneKey,
+          name: data.name || customerSession?.name || '',
+          phone: data.phone || customerSession?.phone || '',
+          points: Number(data.points || 0)
+        };
+        localStorage.setItem('sc_customer_session', JSON.stringify(customerSession));
+        renderCustomerLoyaltyUI();
+      });
+    }
+
+    window.openCustomerLoginModal = () => {
+      renderCustomerLoyaltyUI();
+      document.getElementById('customerLoginModal').classList.add('open');
+    };
+
+    window.openBenefitsModal = () => {
+      renderCustomerLoyaltyUI();
+      document.getElementById('benefitsModal').classList.add('open');
+    };
+
+    window.handleCustomerLogin = async e => {
+      e.preventDefault();
+      const name = document.getElementById('loginCustName').value.trim();
+      const phone = document.getElementById('loginCustPhone').value.trim();
+      const phoneKey = digitsOnly(phone);
+      if (!name || phoneKey.length < 8) {
+        return showToast('Informe seu nome e celular com DDD.');
+      }
+
+      try {
+        await setDoc(
+          doc(db, 'customers', phoneKey),
+          { name, phone, active: true, updatedAt: serverTimestamp() },
+          { merge: true }
+        );
+        customerSession = {
+          phoneKey,
+          name,
+          phone,
+          points: Number(customerSession?.phoneKey === phoneKey ? customerSession.points || 0 : 0)
+        };
+        localStorage.setItem('sc_customer_session', JSON.stringify(customerSession));
+        document.getElementById('custName').value = name;
+        document.getElementById('custPhone').value = phone;
+        watchCustomerPoints(phoneKey);
+        renderCustomerLoyaltyUI();
+        closeModal('customerLoginModal');
+        showToast(`Bem-vindo, ${name}!`);
+      } catch (err) {
+        console.error(err);
+        showToast('Não foi possível entrar agora.');
+      }
+    };
+
+    window.logoutCustomer = () => {
+      if (customerUnsub) customerUnsub();
+      customerSession = null;
+      localStorage.removeItem('sc_customer_session');
+      renderCustomerLoyaltyUI();
+      showToast('Você saiu da conta.');
+    };
+
+    function renderPromoCarousel() {
+      const list = Array.isArray(storeConfig.banners) && storeConfig.banners.length
+        ? storeConfig.banners
+        : DEFAULT_BANNERS;
+
+      const slidesEl = document.getElementById('promoSlides');
+      const dotsEl = document.getElementById('promoDots');
+
+      slidesEl.innerHTML = list.map(b => `
+        <div class="promo-slide">
+          <img
+            src="${b.img || DEFAULT_BANNERS[0].img}"
+            alt="${b.title || 'Promoção'}"
+            onerror="this.src='${DEFAULT_BANNERS[0].img}'"
+          >
+          <div class="promo-caption">
+            <strong>${b.title || ''}</strong>
+            <small>${b.subtitle || ''}</small>
+          </div>
+        </div>
+      `).join('');
+
+      dotsEl.innerHTML = list.map((_, i) => `
+        <button class="promo-dot ${i === bannerIndex ? 'active' : ''}" onclick="window.goToBanner(${i})" aria-label="Slide ${i + 1}"></button>
+      `).join('');
+
+      if (bannerIndex >= list.length) bannerIndex = 0;
+      slidesEl.style.transform = `translateX(-${bannerIndex * 100}%)`;
+
+      clearInterval(bannerTimer);
+      if (list.length > 1) {
+        bannerTimer = setInterval(() => {
+          bannerIndex = (bannerIndex + 1) % list.length;
+          slidesEl.style.transform = `translateX(-${bannerIndex * 100}%)`;
+          dotsEl.querySelectorAll('.promo-dot').forEach((d, idx) => d.classList.toggle('active', idx === bannerIndex));
+        }, 4200);
+      }
+    }
+
+    window.goToBanner = idx => {
+      bannerIndex = idx;
+      renderPromoCarousel();
+    };
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -976,9 +1433,14 @@
 
     function updateStoreAvailability() {
       const badge = document.getElementById('storeStatusBadge');
+      const hoursBadge = document.getElementById('storeHoursBadge');
       const hoursEl = document.getElementById('infoHours');
+      const label = formatHoursLabel();
+
+      hoursBadge.textContent = label;
+      hoursEl.textContent = label;
+
       if (storeConfig.openTime && storeConfig.closeTime) {
-        hoursEl.textContent = `${storeConfig.openTime} às ${storeConfig.closeTime}`;
         const now = new Date();
         const cur = now.getHours() * 60 + now.getMinutes();
         const [oh, om] = storeConfig.openTime.split(':').map(Number);
@@ -987,7 +1449,6 @@
         badge.className = 'store-status ' + (isOpen ? 'status-open' : 'status-closed');
         badge.innerHTML = `<i class="fa-solid fa-circle" style="font-size:7px;"></i> ${isOpen ? 'Aberto' : 'Fechado'}`;
       } else {
-        hoursEl.textContent = 'Aberto normalmente';
         badge.className = 'store-status status-open';
         badge.innerHTML = '<i class="fa-solid fa-circle" style="font-size:7px;"></i> Aberto';
       }
@@ -1101,6 +1562,11 @@
         `<div class="summary-row"><span>Taxa entrega</span><strong>${fmt(fee)}</strong></div>`;
       document.getElementById('summaryTotalVal').textContent = fmt(sub + fee);
 
+      if (customerSession) {
+        if (!document.getElementById('custName').value) document.getElementById('custName').value = customerSession.name || '';
+        if (!document.getElementById('custPhone').value) document.getElementById('custPhone').value = customerSession.phone || '';
+      }
+
       if (userCoords) {
         syncGpsUi('ok', `Localização confirmada (${userCoords.lat.toFixed(5)}, ${userCoords.lng.toFixed(5)})`);
       } else {
@@ -1148,7 +1614,7 @@
       const pay = document.getElementById('custPay').value;
 
       if (!name) return showToast('Preencha o seu nome.');
-      if (phone.replace(/\D/g, '').length < 8) return showToast('Informe um WhatsApp / telefone válido.');
+      if (digitsOnly(phone).length < 8) return showToast('Informe um WhatsApp / telefone válido.');
       if (address.length < 5) return showToast('Preencha o endereço completo de entrega.');
       if (!userCoords || typeof userCoords.lat !== 'number' || typeof userCoords.lng !== 'number') {
         syncGpsUi('err', 'Localização obrigatória! Toque em "Capturar GPS" antes de prosseguir.');
@@ -1162,6 +1628,7 @@
         const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
         const fee = Number(storeConfig.fee || 0);
         const total = sub + fee;
+        const pointsEarned = Math.floor(total);
         const orderCode = 'SC-' + Math.floor(1000 + Math.random() * 9000);
         const orderItems = cart.map(c => ({
           id: c.id,
@@ -1183,6 +1650,7 @@
           subtotal: sub,
           deliveryFee: fee,
           total,
+          pointsEarned,
           pay,
           paymentStatus: pay === 'Pix' ? 'pending_pix' : 'on_delivery',
           status: initialStatus,
@@ -1190,12 +1658,29 @@
           createdAt: serverTimestamp()
         });
 
-        const phoneKey = phone.replace(/\D/g, '') || docRef.id;
+        const phoneKey = digitsOnly(phone) || docRef.id;
         setDoc(
           doc(db, 'customers', phoneKey),
-          { name, phone, active: true, ordersCount: increment(1), updatedAt: serverTimestamp() },
+          {
+            name,
+            phone,
+            active: true,
+            ordersCount: increment(1),
+            points: increment(pointsEarned),
+            updatedAt: serverTimestamp()
+          },
           { merge: true }
         ).catch(() => {});
+
+        customerSession = {
+          phoneKey,
+          name,
+          phone,
+          points: Number(customerSession?.phoneKey === phoneKey ? customerSession.points || 0 : 0) + pointsEarned
+        };
+        localStorage.setItem('sc_customer_session', JSON.stringify(customerSession));
+        watchCustomerPoints(phoneKey);
+        renderCustomerLoyaltyUI();
 
         activeOrderId = docRef.id;
         localStorage.setItem('sc_last_order_id', activeOrderId);
@@ -1275,7 +1760,7 @@
         if (!snap.exists()) return;
         activeOrderData = { id: snap.id, ...snap.data() };
         activeOrderId = snap.id;
-        if (fromPayment && (activeOrderData.paymentStatus === 'paid' || activeOrderData.status === 'Pagamento Confirmado!')) {
+        if (fromPayment && (activeOrderData.paymentStatus === 'paid' || activeOrderData.status === 'Em preparo' || activeOrderData.status === 'Pagamento Confirmado!')) {
           closeModal('paymentModal');
           showToast('Pagamento confirmado! Acompanhe seu pedido.');
           renderTrackUI(activeOrderData);
@@ -1298,9 +1783,10 @@
       const pill = document.getElementById('trkStatus');
       pill.textContent = o.status || 'Pendente';
       pill.className = 'pill ' + (
-        o.status === 'Pagamento Confirmado!' || o.status === 'Entregue' ? 'pill-green' :
+        o.status === 'Entregue' ? 'pill-green' :
         o.status === 'Saiu para entrega' ? 'pill-blue' :
-        o.status === 'Pendente' ? 'pill-red' : 'pill-yellow'
+        o.status === 'Em preparo' ? 'pill-yellow' :
+        o.status === 'Excluído' ? 'pill-red' : 'pill-red'
       );
 
       const box = document.getElementById('deliveryTrackerBox');
@@ -1445,7 +1931,9 @@
       document.getElementById('infoAddress').textContent = storeConfig.address;
       document.getElementById('infoPhone').textContent = storeConfig.phone;
       document.getElementById('infoFee').textContent = fmt(storeConfig.fee);
+      document.getElementById('feeMetricText').textContent = fmt(storeConfig.fee);
       updateStoreAvailability();
+      renderPromoCarousel();
     });
 
     onSnapshot(collection(db, 'menu_items'), snap => {
@@ -1456,7 +1944,7 @@
     onSnapshot(
       query(collection(db, 'reviews'), orderBy('createdAt', 'desc')),
       snap => {
-        const list = snap.docs.map(d => d.data());
+        const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         document.getElementById('reviewsList').innerHTML = list.map(r => `
           <div class="card">
             <div style="display:flex;justify-content:space-between;">
@@ -1479,6 +1967,12 @@
       window.openTrackModal();
     }
 
+    if (customerSession?.phoneKey) {
+      watchCustomerPoints(customerSession.phoneKey);
+    }
+
+    renderCustomerLoyaltyUI();
+    renderPromoCarousel();
     saveCart();
     setInterval(updateStoreAvailability, 60000);
   </script>
