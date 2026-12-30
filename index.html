@@ -1013,7 +1013,7 @@
               <input id="loginCustPhone" required placeholder="Seu número com DDD (ex: 98985742880)">
             </div>
           </div>
-          <button type="submit" class="btn btn-green" style="width:100%;">Entrar sem senha</button>
+          <button type="submit" class="btn btn-green" style="width:100%;"> Entrar </button>
           <button type="button" class="btn btn-light" style="width:100%;margin-top:8px;" onclick="closeModal('customerLoginModal')">Cancelar</button>
         </form>
       </div>
@@ -1862,34 +1862,73 @@
       showToast('Link de rastreio copiado!');
     };
 
-    function buildReceiptText() {
-      const o = activeOrderData;
-      if (!o) return 'Nenhum pedido ativo.';
-      const lines = buildOrderItemLines(o).map(i => ` - ${i}`).join('\n') || ' - Sem itens';
-      const subtotal = o.subtotal ?? Math.max(0, Number(o.total || 0) - Number(o.deliveryFee || 0));
-      const fee = o.deliveryFee ?? Number(storeConfig.fee || 0);
-      const gpsLine = o.coords ? `${Number(o.coords.lat).toFixed(5)}, ${Number(o.coords.lng).toFixed(5)}` : 'Não informado';
-      return [
-        `*** ${String(storeConfig.name || 'RESTAURANTE SABOR CASEIRO').toUpperCase()} ***`,
-        `Pedido: ${o.orderCode || o.id}`,
-        `Cliente: ${o.clientName || '-'}`,
-        `Tel: ${o.phone || '-'}`,
-        `End: ${o.address || '-'}`,
-        `GPS: ${gpsLine}`,
-        '--------------------------------',
-        'Itens:',
-        lines,
-        '--------------------------------',
-        `Subtotal: ${fmt(subtotal)}`,
-        `Entrega: ${fmt(fee)}`,
-        `TOTAL: ${fmt(o.total)}`,
-        `Pagto: ${o.pay || 'Pix'}`,
-        `Status: ${o.status || '-'}`,
-        '--------------------------------',
-        'Rastreio:',
-        getTrackUrl(o.id)
-      ].join('\n');
+    function formatReceiptItemLine(rawOrItem, width = 36) {
+  let label = '';
+  let priceText = '';
+
+  if (typeof rawOrItem === 'object' && rawOrItem !== null) {
+    const qty = Number(rawOrItem.qty || 1);
+    const name = String(rawOrItem.name || '').trim();
+    const lineTotal = rawOrItem.lineTotal ?? (Number(rawOrItem.price || 0) * qty);
+    label = `${qty}x ${name}`;
+    priceText = fmt(lineTotal);
+  } else {
+    const raw = String(rawOrItem || '').trim();
+    const parts = raw.split(/\s+—\s+|\s+-\s+(?=R\$)/);
+    if (parts.length >= 2) {
+      label = parts[0].trim();
+      priceText = parts.slice(1).join(' ').trim();
+    } else {
+      return raw;
     }
+  }
+
+  priceText = priceText.replace(/^R\$\s*/, 'R$ ');
+  const minDots = 3;
+  const maxLabelLen = Math.max(8, width - priceText.length - minDots - 1);
+  if (label.length > maxLabelLen) {
+    label = label.slice(0, maxLabelLen - 1).trimEnd() + '…';
+  }
+  const dotsCount = Math.max(minDots, width - label.length - priceText.length);
+  return `${label}${'·'.repeat(dotsCount)}${priceText}`;
+}
+
+function buildReceiptText() {
+  const o = activeOrderData;
+  if (!o) return 'Nenhum pedido ativo.';
+
+  const rawLines = Array.isArray(o.orderItems) && o.orderItems.length
+    ? o.orderItems.map(item => formatReceiptItemLine(item, 36))
+    : buildOrderItemLines(o).map(line => formatReceiptItemLine(line, 36));
+
+  const lines = rawLines.length ? rawLines.join('\n') : ' - Sem itens';
+  const subtotal = o.subtotal ?? Math.max(0, Number(o.total || 0) - Number(o.deliveryFee || 0));
+  const fee = o.deliveryFee ?? Number(storeConfig.fee || 0);
+  const gpsLine = o.coords
+    ? `${Number(o.coords.lat).toFixed(5)}, ${Number(o.coords.lng).toFixed(5)}`
+    : 'Não informado';
+
+  return [
+    `${String('🍽️RESTAURANTE SABOR CASEIRO🍽️').toUpperCase()} `,
+    `Pedido 📝: ${o.orderCode || o.id}`,
+    `Cliente 👤: ${o.clientName || '-'}`,
+    `Tel 📱: ${o.phone || '-'}`,
+    `End: 🏠 ${o.address || '-'}`,
+    `GPS. 📍: ${gpsLine}`,
+    '------------------------------------',
+    'Itens:',
+    lines,
+    '------------------------------------',
+    `Subtotal: ${fmt(subtotal)}`,
+    `Entrega: ${fmt(fee)}`,
+    `TOTAL: ${fmt(o.total)}`,
+    `Pagto: ${o.pay || 'Pix'}`,
+    `Status: ${o.status || '-'}`,
+    '------------------------------------',
+    'Agradecemos pela Preferência!',
+    'E lhe desejamos um feliz Ano Novo',
+  ].join('\n');
+}
 
     window.openReceiptModal = () => {
       document.getElementById('receiptPrintArea').textContent = buildReceiptText();
