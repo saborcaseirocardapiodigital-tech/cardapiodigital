@@ -59,8 +59,8 @@
     .topbar {
       position: relative;
       color: #fff;
-      min-height: 118px;
-      padding: 14px 16px;
+      min-height: 112px;
+      padding: 14px 14px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -76,48 +76,68 @@
       height: 100%;
       object-fit: cover;
       z-index: 0;
+      filter: blur(1px) brightness(0.75);
+      transform: scale(1.04);
     }
 
     .topbar::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(179, 14, 28, 0.45) 0%, rgba(23, 23, 23, 0.85) 100%);
+      background: linear-gradient(180deg, rgba(23, 23, 23, 0.25) 0%, rgba(23, 23, 23, 0.88) 100%);
       z-index: 1;
     }
 
     .brand-row {
       position: relative;
       z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 11px;
       min-width: 0;
       flex: 1;
     }
 
+    .store-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #facc15;
+      background: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-info {
+      min-width: 0;
+    }
+
     .brand-info h1 {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
     }
 
     .store-meta-line {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      margin-top: 6px;
+      margin-top: 5px;
     }
 
     .store-status {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
     }
 
@@ -132,11 +152,11 @@
     }
 
     .hours-chip {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       color: #f9fafb;
-      background: rgba(0, 0, 0, 0.35);
-      padding: 3px 9px;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 3px 8px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
@@ -150,7 +170,7 @@
     }
 
     .btn-icon-top {
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(0, 0, 0, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.28);
       color: #fff;
       width: 40px;
@@ -159,46 +179,112 @@
       cursor: pointer;
       display: grid;
       place-items: center;
-      font-size: 16px;
+      font-size: 17px;
       backdrop-filter: blur(4px);
     }
 
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .header-carousel-wrap {
+      padding: 10px 12px;
       background: #fff;
     }
 
-    .tab-btn {
-      border: none;
-      background: transparent;
-      padding: 11px 6px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      border-bottom: 3px solid transparent;
+    .promo-carousel {
+      position: relative;
+      width: 100%;
+      height: 176px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #111827;
+    }
+
+    .promo-slides {
       display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s ease;
+    }
+
+    .promo-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promo-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .promo-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 14px 22px;
+      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.84));
+      color: #fff;
+    }
+
+    .promo-caption strong {
+      font-size: 13.5px;
+      display: block;
+    }
+
+    .promo-caption small {
+      font-size: 11.5px;
+      opacity: 0.92;
+    }
+
+    .promo-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 7px;
+      transform: translateX(-50%);
+      display: flex;
       gap: 6px;
+      z-index: 3;
     }
 
-    .tab-btn.active {
-      color: var(--red);
-      border-bottom-color: var(--red);
+    .promo-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.55);
+      cursor: pointer;
     }
 
-    .catalog-switch-wrap {
-      padding: 9px 14px;
-      background: #f9fafb;
-      border-top: 1px solid var(--border);
+    .promo-dot.active {
+      width: 18px;
+      background: #fff;
+    }
+
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px 92px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
     }
 
     .catalog-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+      margin-bottom: 12px;
     }
 
     .switch-pill-btn {
@@ -223,168 +309,6 @@
       border-color: var(--red);
       color: #fff;
       box-shadow: 0 4px 12px rgba(217, 20, 36, 0.22);
-    }
-
-    .scroll-area {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 14px 92px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .section {
-      display: none;
-    }
-
-    .section.active {
-      display: block;
-    }
-
-    .loyalty-strip {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 10px;
-      background: #fafafa;
-    }
-
-    .metric-cell {
-      padding: 8px 6px;
-      text-align: center;
-      border-right: 1px solid var(--border);
-    }
-
-    .metric-cell:last-child {
-      border-right: none;
-    }
-
-    .metric-cell strong {
-      display: block;
-      font-size: 12.5px;
-      color: var(--text);
-    }
-
-    .metric-cell span {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .loyalty-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .login-link-btn {
-      background: none;
-      border: none;
-      color: var(--text);
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .benefits-chip {
-      background: #eef2ff;
-      color: #3730a3;
-      border: 1px solid #c7d2fe;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .promo-carousel {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #111827;
-      margin-bottom: 14px;
-      aspect-ratio: 16 / 9;
-      max-height: 230px;
-    }
-
-    .promo-slides {
-      display: flex;
-      height: 100%;
-      transition: transform 0.45s ease;
-    }
-
-    .promo-slide {
-      min-width: 100%;
-      height: 100%;
-      position: relative;
-    }
-
-    .promo-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .promo-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 14px 14px 24px;
-      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.82));
-      color: #fff;
-    }
-
-    .promo-caption strong {
-      font-size: 14px;
-      display: block;
-    }
-
-    .promo-caption small {
-      font-size: 12px;
-      opacity: 0.9;
-    }
-
-    .promo-dots {
-      position: absolute;
-      left: 50%;
-      bottom: 8px;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 6px;
-      z-index: 3;
-    }
-
-    .promo-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      border: none;
-      background: rgba(255, 255, 255, 0.5);
-      cursor: pointer;
-    }
-
-    .promo-dot.active {
-      width: 20px;
-      background: #fff;
     }
 
     .section-title {
@@ -473,36 +397,12 @@
       gap: 6px;
     }
 
-    .btn-red {
-      background: var(--red);
-      color: #fff;
-    }
-
-    .btn-green {
-      background: var(--green);
-      color: #fff;
-    }
-
-    .btn-blue {
-      background: var(--blue);
-      color: #fff;
-    }
-
-    .btn-light {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-sm {
-      padding: 7px 11px;
-      font-size: 12.5px;
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-light { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 7px 11px; font-size: 12.5px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .card {
       background: var(--card);
@@ -529,8 +429,96 @@
       z-index: 45;
     }
 
-    .cart-bar.show {
+    .cart-bar.show { display: flex; }
+
+    /* MENU LATERAL DIREITO */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      z-index: 120;
+    }
+
+    .drawer-backdrop.open { display: block; }
+
+    .right-drawer {
+      position: fixed;
+      top: 0;
+      right: -320px;
+      width: 300px;
+      max-width: 86vw;
+      height: 100dvh;
+      background: #fff;
+      z-index: 130;
+      box-shadow: -8px 0 24px rgba(0, 0, 0, 0.18);
+      transition: right 0.25s ease;
       display: flex;
+      flex-direction: column;
+    }
+
+    .right-drawer.open { right: 0; }
+
+    .drawer-head {
+      padding: 16px;
+      background: #171717;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-profile-card {
+      margin: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+    }
+
+    .drawer-points-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .drawer-nav {
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .drawer-link {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .drawer-link:hover,
+    .drawer-link.active {
+      background: #fef2f2;
+      color: var(--red);
     }
 
     .modal-backdrop {
@@ -538,14 +526,12 @@
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.45);
-      z-index: 100;
+      z-index: 150;
       align-items: flex-end;
       justify-content: center;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       background: #fff;
@@ -559,10 +545,7 @@
       overflow: hidden;
     }
 
-    .modal.compact {
-      height: auto;
-      max-height: 85dvh;
-    }
+    .modal.compact { height: auto; max-height: 85dvh; }
 
     .modal-header {
       padding: 14px 16px;
@@ -575,11 +558,7 @@
       flex-shrink: 0;
     }
 
-    .modal-body {
-      padding: 14px 16px;
-      overflow-y: auto;
-      flex: 1;
-    }
+    .modal-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
 
     .modal-footer {
       padding: 12px 16px;
@@ -591,21 +570,9 @@
       flex-shrink: 0;
     }
 
-    .form-group {
-      margin-bottom: 11px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .req {
-      color: var(--red);
-    }
+    .form-group { margin-bottom: 11px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .req { color: var(--red); }
 
     input, select, textarea {
       width: 100%;
@@ -616,12 +583,7 @@
       background: #fff;
     }
 
-    .phone-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
+    .phone-row { display: flex; gap: 8px; align-items: center; }
     .ddi-badge {
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -632,157 +594,31 @@
       white-space: nowrap;
     }
 
-    .gps-box {
-      border: 1.5px dashed #cbd5e1;
-      background: #f9fafb;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-    }
+    .gps-box { border: 1.5px dashed #cbd5e1; background: #f9fafb; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+    .gps-box.ok { border-color: var(--green); background: #f0fdf4; }
+    .gps-box.err { border-color: var(--red); background: #fef2f2; }
 
-    .gps-box.ok {
-      border-color: var(--green);
-      background: #f0fdf4;
-    }
+    .cart-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .qty-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); background: #f9fafb; font-weight: 800; cursor: pointer; font-size: 15px; }
 
-    .gps-box.err {
-      border-color: var(--red);
-      background: #fef2f2;
-    }
+    .summary-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; padding: 4px 0; }
+    .summary-total { font-size: 16.5px; font-weight: 800; color: var(--green); border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 6px; white-space: nowrap; }
 
-    .cart-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .pill-yellow { background: #fef9c3; color: #a16207; }
+    .pill-blue { background: #dbeafe; color: #1d4ed8; }
+    .pill-green { background: #dcfce7; color: #15803d; }
+    .pill-red { background: #fee2e2; color: #b91c1c; }
 
-    .qty-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .pix-box { background: #f0fdf4; border: 1px dashed var(--green); border-radius: 12px; padding: 12px; margin: 10px 0; text-align: center; }
+    .pix-code { font-family: monospace; font-size: 12.5px; background: #fff; padding: 8px; border-radius: 8px; border: 1px solid var(--border); word-break: break-all; margin: 8px 0; }
 
-    .qty-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #f9fafb;
-      font-weight: 800;
-      cursor: pointer;
-      font-size: 15px;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
-      padding: 4px 0;
-    }
-
-    .summary-total {
-      font-size: 16.5px;
-      font-weight: 800;
-      color: var(--green);
-      border-top: 1px dashed var(--border);
-      padding-top: 8px;
-      margin-top: 6px;
-      white-space: nowrap;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .pill-yellow {
-      background: #fef9c3;
-      color: #a16207;
-    }
-
-    .pill-blue {
-      background: #dbeafe;
-      color: #1d4ed8;
-    }
-
-    .pill-green {
-      background: #dcfce7;
-      color: #15803d;
-    }
-
-    .pill-red {
-      background: #fee2e2;
-      color: #b91c1c;
-    }
-
-    .pix-box {
-      background: #f0fdf4;
-      border: 1px dashed var(--green);
-      border-radius: 12px;
-      padding: 12px;
-      margin: 10px 0;
-      text-align: center;
-    }
-
-    .pix-code {
-      font-family: monospace;
-      font-size: 12.5px;
-      background: #fff;
-      padding: 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      word-break: break-all;
-      margin: 8px 0;
-    }
-
-    .eta-line {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .eta-line strong {
-      color: var(--blue);
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .progress-wrap {
-      background: #e5e7eb;
-      border-radius: 999px;
-      height: 10px;
-      overflow: hidden;
-      margin: 10px 0 6px;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--blue), var(--green));
-      transition: width 0.6s linear;
-    }
-
-    #deliveryMap {
-      width: 100%;
-      height: 220px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-top: 10px;
-      background: #e5e7eb;
-    }
+    .eta-line { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: var(--text); }
+    .eta-line strong { color: var(--blue); font-weight: 800; white-space: nowrap; }
+    .progress-wrap { background: #e5e7eb; border-radius: 999px; height: 10px; overflow: hidden; margin: 10px 0 6px; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--green)); transition: width 0.6s linear; }
+    #deliveryMap { width: 100%; height: 220px; border-radius: 12px; border: 1px solid var(--border); margin-top: 10px; background: #e5e7eb; }
 
     .toast {
       position: fixed;
@@ -815,22 +651,9 @@
     }
 
     @media print {
-      body * {
-        visibility: hidden !important;
-      }
-
-      #receiptPrintArea, #receiptPrintArea * {
-        visibility: visible !important;
-      }
-
-      #receiptPrintArea {
-        position: fixed !important;
-        left: 0 !important;
-        top: 0 !important;
-        width: 80mm !important;
-        border: none !important;
-        background: #fff !important;
-      }
+      body * { visibility: hidden !important; }
+      #receiptPrintArea, #receiptPrintArea * { visibility: visible !important; }
+      #receiptPrintArea { position: fixed !important; left: 0 !important; top: 0 !important; width: 80mm !important; border: none !important; background: #fff !important; }
     }
   </style>
 </head>
@@ -839,13 +662,20 @@
     <div class="fixed-header">
       <header class="topbar">
         <img
-          id="storeLogo"
+          id="storeCover"
           class="store-cover-img"
           src="food.png"
           alt="Capa do restaurante"
           onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80'"
         >
         <div class="brand-row">
+          <img
+            id="storeAvatar"
+            class="store-avatar"
+            src="food.png"
+            alt="Perfil do restaurante"
+            onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=300&q=80'"
+          >
           <div class="brand-info">
             <h1 id="storeName">Restaurante Sabor Caseiro</h1>
             <div class="store-meta-line">
@@ -857,22 +687,25 @@
           </div>
         </div>
         <div class="top-actions">
-          <button class="btn-icon-top" title="Minha Conta e Pontos" onclick="openCustomerLoginModal()">
-            <i class="fa-solid fa-user"></i>
-          </button>
           <button class="btn-icon-top" title="Acompanhar Pedido" onclick="openTrackModal()">
             <i class="fa-solid fa-motorcycle"></i>
+          </button>
+          <button class="btn-icon-top" title="Menu" onclick="toggleRightDrawer(true)">
+            <i class="fa-solid fa-bars"></i>
           </button>
         </div>
       </header>
 
-      <nav class="tabs">
-        <button class="tab-btn active" data-tab="cardapio"><i class="fa-solid fa-utensils"></i> Cardápio</button>
-        <button class="tab-btn" data-tab="avaliacoes"><i class="fa-solid fa-star"></i> Avaliações</button>
-        <button class="tab-btn" data-tab="info"><i class="fa-solid fa-circle-info"></i> Info</button>
-      </nav>
+      <div class="header-carousel-wrap">
+        <div class="promo-carousel" id="promoCarousel" aria-label="Destaques e promoções">
+          <div class="promo-slides" id="promoSlides"></div>
+          <div class="promo-dots" id="promoDots"></div>
+        </div>
+      </div>
+    </div>
 
-      <div class="catalog-switch-wrap" id="catalogSwitchWrap">
+    <main class="scroll-area" id="scrollArea">
+      <section class="section active" id="tab-cardapio">
         <div class="catalog-switch">
           <button class="switch-pill-btn active" id="btnSwitchMenu" onclick="switchCatalogView('pratos')">
             <i class="fa-solid fa-utensils"></i> Cardápio
@@ -880,40 +713,6 @@
           <button class="switch-pill-btn" id="btnSwitchDrinks" onclick="switchCatalogView('bebidas')">
             <i class="fa-solid fa-wine-glass"></i> Bebidas
           </button>
-        </div>
-      </div>
-    </div>
-
-    <main class="scroll-area" id="scrollArea">
-      <section class="section active" id="tab-cardapio">
-        <div class="loyalty-strip">
-          <div class="metrics-grid">
-            <div class="metric-cell">
-              <strong id="loyaltyRateText">R$ 1 = 1 ponto</strong>
-              <span>Fidelidade</span>
-            </div>
-            <div class="metric-cell">
-              <strong id="deliveryRangeText">Entrega rápida</strong>
-              <span>Previsão</span>
-            </div>
-            <div class="metric-cell">
-              <strong id="feeMetricText">R$ 5,00</strong>
-              <span>Taxa entrega</span>
-            </div>
-          </div>
-          <div class="loyalty-actions">
-            <button class="login-link-btn" id="customerSessionBtn" onclick="openCustomerLoginModal()">
-              <i class="fa-solid fa-right-to-bracket"></i> Fazer login &gt;
-            </button>
-            <button class="benefits-chip" onclick="openBenefitsModal()">
-              <i class="fa-solid fa-gift"></i> <span id="benefitsPointsText">0 pts • Benefícios</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="promo-carousel" id="promoCarousel" aria-label="Destaques e promoções">
-          <div class="promo-slides" id="promoSlides"></div>
-          <div class="promo-dots" id="promoDots"></div>
         </div>
 
         <div id="viewPratos">
@@ -951,26 +750,12 @@
       <section class="section" id="tab-info">
         <div class="card">
           <h3 style="font-size:16px;margin-bottom:8px;">Informações da Loja</h3>
-          <p style="font-size:14px;margin-bottom:6px;">
-            <i class="fa-solid fa-location-dot" style="color:var(--red);width:18px;"></i>
-            <span id="infoAddress">São Luís / MA</span>
-          </p>
-          <p style="font-size:14px;margin-bottom:6px;">
-            <i class="fa-brands fa-whatsapp" style="color:var(--green);width:18px;"></i>
-            <span id="infoPhone">(98) 98574-2880</span>
-          </p>
-          <p style="font-size:14px;margin-bottom:6px;">
-            <i class="fa-solid fa-motorcycle" style="color:var(--blue);width:18px;"></i>
-            Taxa de entrega: <strong id="infoFee">R$ 5,00</strong>
-          </p>
-          <p style="font-size:14px;">
-            <i class="fa-solid fa-clock" style="color:var(--yellow);width:18px;"></i>
-            Horário: <strong id="infoHours">11:00h às 13:30h</strong>
-          </p>
+          <p style="font-size:14px;margin-bottom:6px;"><i class="fa-solid fa-location-dot" style="color:var(--red);width:18px;"></i> <span id="infoAddress">São Luís / MA</span></p>
+          <p style="font-size:14px;margin-bottom:6px;"><i class="fa-brands fa-whatsapp" style="color:var(--green);width:18px;"></i> <span id="infoPhone">(98) 98574-2880</span></p>
+          <p style="font-size:14px;margin-bottom:6px;"><i class="fa-solid fa-motorcycle" style="color:var(--blue);width:18px;"></i> Taxa de entrega: <strong id="infoFee">R$ 5,00</strong></p>
+          <p style="font-size:14px;"><i class="fa-solid fa-clock" style="color:var(--yellow);width:18px;"></i> Horário: <strong id="infoHours">11:00h às 13:30h</strong></p>
         </div>
-        <button class="btn btn-green" style="width:100%;" onclick="openWhatsAppGeneral()">
-          <i class="fa-brands fa-whatsapp"></i> Tirar dúvidas no WhatsApp
-        </button>
+        <button class="btn btn-green" style="width:100%;" onclick="openWhatsAppGeneral()"><i class="fa-brands fa-whatsapp"></i> Tirar dúvidas no WhatsApp</button>
       </section>
     </main>
 
@@ -980,11 +765,54 @@
     </div>
   </div>
 
+  <!-- DRAWER LATERAL DIREITO -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleRightDrawer(false)"></div>
+  <aside class="right-drawer" id="rightDrawer">
+    <div class="drawer-head">
+      <strong>Menu</strong>
+      <button class="btn btn-light btn-sm" onclick="toggleRightDrawer(false)">X</button>
+    </div>
+
+    <div class="drawer-profile-card">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <i class="fa-solid fa-circle-user" style="font-size:32px;color:var(--red);"></i>
+        <div style="min-width:0;flex:1;">
+          <strong id="drawerCustomerName" style="display:block;font-size:14px;">Visitante</strong>
+          <small id="drawerCustomerPhone" style="color:var(--muted);display:block;">Entre com nome e celular</small>
+        </div>
+      </div>
+      <div class="drawer-points-badge" id="drawerPointsBadge">
+        <i class="fa-solid fa-star"></i> 0 pontos acumulados
+      </div>
+      <button type="button" class="btn btn-red btn-sm" style="width:100%;margin-top:10px;" onclick="toggleRightDrawer(false); openCustomerLoginModal();">
+        <i class="fa-solid fa-right-to-bracket"></i> <span id="drawerLoginBtnLabel">Fazer login</span>
+      </button>
+    </div>
+
+    <nav class="drawer-nav">
+      <button class="drawer-link active" data-drawer-tab="cardapio" onclick="selectDrawerTab('cardapio')">
+        <i class="fa-solid fa-utensils"></i> Cardápio
+      </button>
+      <button class="drawer-link" data-drawer-tab="avaliacoes" onclick="selectDrawerTab('avaliacoes')">
+        <i class="fa-solid fa-star"></i> Avaliações
+      </button>
+      <button class="drawer-link" data-drawer-tab="info" onclick="selectDrawerTab('info')">
+        <i class="fa-solid fa-circle-info"></i> Informações da Loja
+      </button>
+      <button class="drawer-link" onclick="toggleRightDrawer(false); openTrackModal();">
+        <i class="fa-solid fa-motorcycle"></i> Acompanhar Pedido
+      </button>
+      <button class="drawer-link" onclick="toggleRightDrawer(false); openWhatsAppGeneral();">
+        <i class="fa-brands fa-whatsapp" style="color:var(--green);"></i> WhatsApp
+      </button>
+    </nav>
+  </aside>
+
   <!-- MODAL: LOGIN DO CLIENTE (SEM SENHA) -->
   <div class="modal-backdrop" id="customerLoginModal">
     <div class="modal compact">
       <div class="modal-header">
-        <span id="customerModalTitle">Fazer login</span>
+        <span>Perfil e Login</span>
         <button class="btn btn-light btn-sm" onclick="closeModal('customerLoginModal')">X</button>
       </div>
       <div class="modal-body">
@@ -996,9 +824,7 @@
             </div>
             <span class="pill pill-green" id="loggedCustomerPoints">0 pts</span>
           </div>
-          <button type="button" class="btn btn-light btn-sm" style="margin-top:10px;width:100%;" onclick="logoutCustomer()">
-            Sair da conta
-          </button>
+          <button type="button" class="btn btn-light btn-sm" style="margin-top:10px;width:100%;" onclick="logoutCustomer()">Sair da conta</button>
         </div>
 
         <form onsubmit="handleCustomerLogin(event)">
@@ -1013,29 +839,9 @@
               <input id="loginCustPhone" required placeholder="Seu número com DDD (ex: 98985742880)">
             </div>
           </div>
-          <button type="submit" class="btn btn-green" style="width:100%;"> Entrar </button>
+          <button type="submit" class="btn btn-green" style="width:100%;">Entrar sem senha</button>
           <button type="button" class="btn btn-light" style="width:100%;margin-top:8px;" onclick="closeModal('customerLoginModal')">Cancelar</button>
         </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: BENEFÍCIOS E PONTOS -->
-  <div class="modal-backdrop" id="benefitsModal">
-    <div class="modal compact">
-      <div class="modal-header">
-        <span>Programa de Pontos</span>
-        <button class="btn btn-light btn-sm" onclick="closeModal('benefitsModal')">X</button>
-      </div>
-      <div class="modal-body">
-        <div class="card" style="text-align:center;">
-          <small style="color:var(--muted);">Seu saldo atual</small>
-          <h2 id="benefitsBalanceBig" style="color:var(--green);margin:6px 0;">0 pontos</h2>
-          <p style="font-size:13px;color:var(--muted);">A cada R$ 1,00 gasto em pedidos, você acumula 1 ponto automaticamente.</p>
-        </div>
-        <button type="button" class="btn btn-red" style="width:100%;" onclick="closeModal('benefitsModal'); openCustomerLoginModal();">
-          Atualizar / Entrar com Nome e Celular
-        </button>
       </div>
     </div>
   </div>
@@ -1043,10 +849,7 @@
   <!-- MODAL: CARRINHO -->
   <div class="modal-backdrop" id="cartModal">
     <div class="modal">
-      <div class="modal-header">
-        <span>Seu Carrinho</span>
-        <button class="btn btn-light btn-sm" onclick="closeModal('cartModal')">X</button>
-      </div>
+      <div class="modal-header"><span>Seu Carrinho</span><button class="btn btn-light btn-sm" onclick="closeModal('cartModal')">X</button></div>
       <div class="modal-body" id="cartItemsBody"></div>
       <div class="modal-footer" style="flex-direction:column;">
         <div class="summary-row"><span>Subtotal</span><strong id="cartSubtotal">R$ 0,00</strong></div>
@@ -1060,29 +863,15 @@
   <!-- MODAL: ETAPA 1 — RESUMO -->
   <div class="modal-backdrop" id="summaryModal">
     <div class="modal">
-      <div class="modal-header">
-        <span>1. Resumo do Pedido</span>
-        <button class="btn btn-light btn-sm" onclick="closeModal('summaryModal')">X</button>
-      </div>
+      <div class="modal-header"><span>1. Resumo do Pedido</span><button class="btn btn-light btn-sm" onclick="closeModal('summaryModal')">X</button></div>
       <div class="modal-body">
         <div class="card" style="background:#f9fafb;" id="summaryItemsPreview"></div>
-        <div class="form-group">
-          <label>Seu Nome <span class="req">*</span></label>
-          <input id="custName" required placeholder="Nome completo">
-        </div>
-        <div class="form-group">
-          <label>WhatsApp / Telefone <span class="req">*</span></label>
-          <input id="custPhone" required placeholder="(98) 9xxxx-xxxx">
-        </div>
-        <div class="form-group">
-          <label>Endereço de Entrega <span class="req">*</span></label>
-          <textarea id="custAddress" rows="2" required placeholder="Rua, número, bairro, ponto de referência"></textarea>
-        </div>
+        <div class="form-group"><label>Seu Nome <span class="req">*</span></label><input id="custName" required placeholder="Nome completo"></div>
+        <div class="form-group"><label>WhatsApp / Telefone <span class="req">*</span></label><input id="custPhone" required placeholder="(98) 9xxxx-xxxx"></div>
+        <div class="form-group"><label>Endereço de Entrega <span class="req">*</span></label><textarea id="custAddress" rows="2" required placeholder="Rua, número, bairro, ponto de referência"></textarea></div>
         <div class="gps-box" id="gpsBox">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <strong style="font-size:13px;">
-              <i class="fa-solid fa-location-crosshairs" style="color:var(--red);"></i> Localização exata (GPS) <span class="req">*</span>
-            </strong>
+            <strong style="font-size:13px;"><i class="fa-solid fa-location-crosshairs" style="color:var(--red);"></i> Localização exata (GPS) <span class="req">*</span></strong>
             <button type="button" class="btn btn-blue btn-sm" onclick="captureGPS()">Capturar GPS</button>
           </div>
           <small id="gpsStatus" style="display:block;color:var(--muted);margin-top:6px;">Obrigatório para a entrega ser realizada com sucesso.</small>
@@ -1107,10 +896,7 @@
   <!-- MODAL: ETAPA 2 — PAGAMENTO PIX -->
   <div class="modal-backdrop" id="paymentModal">
     <div class="modal">
-      <div class="modal-header">
-        <span>2. Pagamento do Pedido</span>
-        <button class="btn btn-light btn-sm" onclick="closeModal('paymentModal')">X</button>
-      </div>
+      <div class="modal-header"><span>2. Pagamento do Pedido</span><button class="btn btn-light btn-sm" onclick="closeModal('paymentModal')">X</button></div>
       <div class="modal-body" style="text-align:center;">
         <p style="font-size:13.5px;color:var(--muted);">Pedido <strong id="payOrderCode">-</strong></p>
         <h2 id="payOrderTotal" style="color:var(--green);margin:6px 0;">R$ 0,00</h2>
@@ -1120,14 +906,10 @@
           <div class="pix-code" id="pixKeyText">Chave não configurada</div>
           <button class="btn btn-green btn-sm" onclick="copyPix()"><i class="fa-solid fa-copy"></i> Copiar Chave Pix</button>
         </div>
-        <p style="font-size:13px;color:var(--muted);margin-top:8px;">
-          Assim que o administrador confirmar o pagamento no painel, esta tela sairá automaticamente para o acompanhamento do pedido.
-        </p>
+        <p style="font-size:13px;color:var(--muted);margin-top:8px;">Assim que o administrador confirmar o pagamento no painel, esta tela sairá automaticamente para o acompanhamento do pedido.</p>
       </div>
       <div class="modal-footer" style="flex-direction:column;">
-        <button class="btn btn-green" style="width:100%;" onclick="sendOrderToWhatsApp()">
-          <i class="fa-brands fa-whatsapp"></i> Enviar comprovante no WhatsApp
-        </button>
+        <button class="btn btn-green" style="width:100%;" onclick="sendOrderToWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Enviar comprovante no WhatsApp</button>
         <button class="btn btn-light" style="width:100%;" onclick="openReceiptModal()">Ver Recibo Térmico</button>
       </div>
     </div>
@@ -1136,10 +918,7 @@
   <!-- MODAL: ETAPA 3 — RASTREIO EM TEMPO REAL -->
   <div class="modal-backdrop" id="trackModal">
     <div class="modal">
-      <div class="modal-header">
-        <span>Acompanhar Pedido</span>
-        <button class="btn btn-light btn-sm" onclick="closeModal('trackModal')">X</button>
-      </div>
+      <div class="modal-header"><span>Acompanhar Pedido</span><button class="btn btn-light btn-sm" onclick="closeModal('trackModal')">X</button></div>
       <div class="modal-body">
         <div style="display:flex;gap:8px;margin-bottom:12px;">
           <input id="trackCodeInput" placeholder="Cole o ID do pedido para rastrear">
@@ -1175,13 +954,8 @@
   <!-- MODAL: RECIBO TÉRMICO -->
   <div class="modal-backdrop" id="receiptModal">
     <div class="modal">
-      <div class="modal-header">
-        <span>Recibo Térmico</span>
-        <button class="btn btn-light btn-sm" onclick="closeModal('receiptModal')">X</button>
-      </div>
-      <div class="modal-body">
-        <div class="receipt-paper" id="receiptPrintArea"></div>
-      </div>
+      <div class="modal-header"><span>Recibo Térmico</span><button class="btn btn-light btn-sm" onclick="closeModal('receiptModal')">X</button></div>
+      <div class="modal-body"><div class="receipt-paper" id="receiptPrintArea"></div></div>
       <div class="modal-footer">
         <button class="btn btn-light" style="flex:1;" onclick="window.print()"><i class="fa-solid fa-print"></i> Imprimir</button>
         <button class="btn btn-green" style="flex:1;" onclick="sendOrderToWhatsApp()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
@@ -1264,6 +1038,20 @@
 
     window.closeModal = id => document.getElementById(id).classList.remove('open');
 
+    window.toggleRightDrawer = open => {
+      document.getElementById('rightDrawer').classList.toggle('open', open);
+      document.getElementById('drawerBackdrop').classList.toggle('open', open);
+    };
+
+    window.selectDrawerTab = tab => {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.drawer-link[data-drawer-tab]').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.querySelector(`.drawer-link[data-drawer-tab="${tab}"]`)?.classList.add('active');
+      document.getElementById('scrollArea').scrollTop = 0;
+      toggleRightDrawer(false);
+    };
+
     function formatHoursLabel() {
       if (storeConfig.openTime && storeConfig.closeTime) {
         return `${storeConfig.openTime}h às ${storeConfig.closeTime}h`;
@@ -1273,16 +1061,18 @@
 
     function renderCustomerLoyaltyUI() {
       const pts = Number(customerSession?.points || 0);
-      const btn = document.getElementById('customerSessionBtn');
-      const ptsLabel = document.getElementById('benefitsPointsText');
-      const bigPts = document.getElementById('benefitsBalanceBig');
+      const drawerName = document.getElementById('drawerCustomerName');
+      const drawerPhone = document.getElementById('drawerCustomerPhone');
+      const drawerPts = document.getElementById('drawerPointsBadge');
+      const drawerLoginBtn = document.getElementById('drawerLoginBtnLabel');
       const loggedCard = document.getElementById('customerLoggedCard');
 
-      ptsLabel.textContent = `${pts} ${pts === 1 ? 'pt' : 'pts'} • Benefícios`;
-      bigPts.textContent = `${pts} ${pts === 1 ? 'ponto' : 'pontos'}`;
+      drawerPts.innerHTML = `<i class="fa-solid fa-star"></i> ${pts} ${pts === 1 ? 'ponto acumulado' : 'pontos acumulados'}`;
 
       if (customerSession?.phoneKey) {
-        btn.innerHTML = `<i class="fa-solid fa-circle-user"></i> ${customerSession.name || 'Cliente'} (${pts} pts)`;
+        drawerName.textContent = customerSession.name || 'Cliente';
+        drawerPhone.textContent = customerSession.phone || customerSession.phoneKey;
+        drawerLoginBtn.textContent = 'Trocar / Editar perfil';
         loggedCard.style.display = 'block';
         document.getElementById('loggedCustomerName').textContent = customerSession.name || 'Cliente';
         document.getElementById('loggedCustomerPhone').textContent = customerSession.phone || customerSession.phoneKey;
@@ -1292,7 +1082,9 @@
         if (!document.getElementById('custName').value) document.getElementById('custName').value = customerSession.name || '';
         if (!document.getElementById('custPhone').value) document.getElementById('custPhone').value = customerSession.phone || '';
       } else {
-        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Fazer login &gt;';
+        drawerName.textContent = 'Visitante';
+        drawerPhone.textContent = 'Entre com nome e celular';
+        drawerLoginBtn.textContent = 'Fazer login';
         loggedCard.style.display = 'none';
       }
     }
@@ -1317,11 +1109,6 @@
     window.openCustomerLoginModal = () => {
       renderCustomerLoyaltyUI();
       document.getElementById('customerLoginModal').classList.add('open');
-    };
-
-    window.openBenefitsModal = () => {
-      renderCustomerLoyaltyUI();
-      document.getElementById('benefitsModal').classList.add('open');
     };
 
     window.handleCustomerLogin = async e => {
@@ -1410,18 +1197,6 @@
       renderPromoCarousel();
     };
 
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-        btn.classList.add('active');
-        const tab = btn.dataset.tab;
-        document.getElementById('tab-' + tab).classList.add('active');
-        document.getElementById('catalogSwitchWrap').style.display = tab === 'cardapio' ? 'block' : 'none';
-        document.getElementById('scrollArea').scrollTop = 0;
-      });
-    });
-
     window.switchCatalogView = view => {
       const isMenu = view === 'pratos';
       document.getElementById('btnSwitchMenu').classList.toggle('active', isMenu);
@@ -1457,22 +1232,13 @@
     function renderCatalog() {
       const card = item => `
         <div class="item-card">
-          <img
-            class="item-img"
-            src="${item.img || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=240&q=80'}"
-            alt="${item.name}"
-          >
+          <img class="item-img" src="${item.img || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=240&q=80'}" alt="${item.name}">
           <div class="item-body">
-            <div class="item-name">
-              ${item.name}
-              ${item.promo ? `<span class="promo-tag">${item.promo}</span>` : ''}
-            </div>
+            <div class="item-name">${item.name} ${item.promo ? `<span class="promo-tag">${item.promo}</span>` : ''}</div>
             <div class="item-desc">${item.desc || ''}</div>
             <div class="item-footer">
               <span class="item-price">${fmt(item.price)}</span>
-              <button class="btn btn-red btn-sm" onclick="window.addToCart('${item.id}')">
-                <i class="fa-solid fa-plus"></i> Adicionar
-              </button>
+              <button class="btn btn-red btn-sm" onclick="window.addToCart('${item.id}')"><i class="fa-solid fa-plus"></i> Adicionar</button>
             </div>
           </div>
         </div>
@@ -1482,10 +1248,8 @@
       const pratos = activeItems.filter(i => i.category !== 'bebida');
       const bebidas = activeItems.filter(i => i.category === 'bebida');
 
-      document.getElementById('menuList').innerHTML =
-        pratos.map(card).join('') || '<p style="color:var(--muted);font-size:13px;">Nenhum prato disponível.</p>';
-      document.getElementById('drinksList').innerHTML =
-        bebidas.map(card).join('') || '<p style="color:var(--muted);font-size:13px;">Nenhuma bebida disponível.</p>';
+      document.getElementById('menuList').innerHTML = pratos.map(card).join('') || '<p style="color:var(--muted);font-size:13px;">Nenhum prato disponível.</p>';
+      document.getElementById('drinksList').innerHTML = bebidas.map(card).join('') || '<p style="color:var(--muted);font-size:13px;">Nenhuma bebida disponível.</p>';
     }
 
     function saveCart() {
@@ -1567,11 +1331,8 @@
         if (!document.getElementById('custPhone').value) document.getElementById('custPhone').value = customerSession.phone || '';
       }
 
-      if (userCoords) {
-        syncGpsUi('ok', `Localização confirmada (${userCoords.lat.toFixed(5)}, ${userCoords.lng.toFixed(5)})`);
-      } else {
-        syncGpsUi('idle', 'Obrigatório para a entrega ser realizada com sucesso.');
-      }
+      if (userCoords) syncGpsUi('ok', `Localização confirmada (${userCoords.lat.toFixed(5)}, ${userCoords.lng.toFixed(5)})`);
+      else syncGpsUi('idle', 'Obrigatório para a entrega ser realizada com sucesso.');
 
       const payBtn = document.getElementById('btnGoPayment');
       payBtn.disabled = false;
@@ -1587,11 +1348,7 @@
       syncGpsUi('idle', 'Capturando localização exata...');
       navigator.geolocation.getCurrentPosition(
         pos => {
-          userCoords = {
-            lat: pos.coords.latitude,
-            lng: pos.coords.longitude,
-            accuracy: Math.round(pos.coords.accuracy || 0)
-          };
+          userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: Math.round(pos.coords.accuracy || 0) };
           syncGpsUi('ok', `Localização confirmada (${userCoords.lat.toFixed(5)}, ${userCoords.lng.toFixed(5)} • ±${userCoords.accuracy}m)`);
           showToast('Localização GPS capturada!');
         },
@@ -1661,14 +1418,7 @@
         const phoneKey = digitsOnly(phone) || docRef.id;
         setDoc(
           doc(db, 'customers', phoneKey),
-          {
-            name,
-            phone,
-            active: true,
-            ordersCount: increment(1),
-            points: increment(pointsEarned),
-            updatedAt: serverTimestamp()
-          },
+          { name, phone, active: true, ordersCount: increment(1), points: increment(pointsEarned), updatedAt: serverTimestamp() },
           { merge: true }
         ).catch(() => {});
 
@@ -1731,8 +1481,7 @@
       if (Array.isArray(order?.orderItems) && order.orderItems.length) {
         return order.orderItems.map(item => {
           const lineTotal = item.lineTotal ?? (Number(item.price || 0) * Number(item.qty || 1));
-          const hasPrice = lineTotal > 0 || item.price !== undefined;
-          return hasPrice ? `${item.qty}x ${item.name} — ${fmt(lineTotal)}` : `${item.qty}x ${item.name}`;
+          return `${item.qty}x ${item.name} — ${fmt(lineTotal)}`;
         });
       }
       if (!order?.items) return [];
@@ -1751,6 +1500,35 @@
           }
           return raw;
         });
+    }
+
+    function formatReceiptItemLine(rawOrItem, width = 36) {
+      let label = '';
+      let priceText = '';
+
+      if (typeof rawOrItem === 'object' && rawOrItem !== null) {
+        const qty = Number(rawOrItem.qty || 1);
+        const name = String(rawOrItem.name || '').trim();
+        const lineTotal = rawOrItem.lineTotal ?? (Number(rawOrItem.price || 0) * qty);
+        label = `${qty}x ${name}`;
+        priceText = fmt(lineTotal);
+      } else {
+        const raw = String(rawOrItem || '').trim();
+        const parts = raw.split(/\s+—\s+|\s+-\s+(?=R\$)/);
+        if (parts.length >= 2) {
+          label = parts[0].trim();
+          priceText = parts.slice(1).join(' ').trim();
+        } else {
+          return raw;
+        }
+      }
+
+      priceText = priceText.replace(/^R\$\s*/, 'R$ ');
+      const minDots = 3;
+      const maxLabelLen = Math.max(8, width - priceText.length - minDots - 1);
+      if (label.length > maxLabelLen) label = label.slice(0, maxLabelLen - 1).trimEnd() + '…';
+      const dotsCount = Math.max(minDots, width - label.length - priceText.length);
+      return `${label}${'·'.repeat(dotsCount)}${priceText}`;
     }
 
     function watchOrder(id, fromPayment = false) {
@@ -1813,12 +1591,7 @@
           L.marker(start).addTo(mapInstance).bindPopup('Restaurante');
           L.marker(dest).addTo(mapInstance).bindPopup('Seu endereço');
           L.polyline([start, dest], { color: '#2563eb', weight: 4 }).addTo(mapInstance);
-          riderMarker = L.circleMarker(start, {
-            radius: 8,
-            color: '#d91424',
-            fillColor: '#facc15',
-            fillOpacity: 1
-          }).addTo(mapInstance);
+          riderMarker = L.circleMarker(start, { radius: 8, color: '#d91424', fillColor: '#facc15', fillOpacity: 1 }).addTo(mapInstance);
           mapInstance.fitBounds([start, dest], { padding: [24, 24] });
         } else {
           mapInstance.invalidateSize();
@@ -1830,9 +1603,10 @@
         const pct = Math.max(0, Math.min(100, (elapsed / DELIVERY_DURATION_MS) * 100));
         document.getElementById('etaProgress').style.width = pct.toFixed(1) + '%';
         if (riderMarker) {
-          const lat = start[0] + (dest[0] - start[0]) * (pct / 100);
-          const lng = start[1] + (dest[1] - start[1]) * (pct / 100);
-          riderMarker.setLatLng([lat, lng]);
+          riderMarker.setLatLng([
+            start[0] + (dest[0] - start[0]) * (pct / 100),
+            start[1] + (dest[1] - start[1]) * (pct / 100)
+          ]);
         }
       };
 
@@ -1862,73 +1636,37 @@
       showToast('Link de rastreio copiado!');
     };
 
-    function formatReceiptItemLine(rawOrItem, width = 36) {
-  let label = '';
-  let priceText = '';
-
-  if (typeof rawOrItem === 'object' && rawOrItem !== null) {
-    const qty = Number(rawOrItem.qty || 1);
-    const name = String(rawOrItem.name || '').trim();
-    const lineTotal = rawOrItem.lineTotal ?? (Number(rawOrItem.price || 0) * qty);
-    label = `${qty}x ${name}`;
-    priceText = fmt(lineTotal);
-  } else {
-    const raw = String(rawOrItem || '').trim();
-    const parts = raw.split(/\s+—\s+|\s+-\s+(?=R\$)/);
-    if (parts.length >= 2) {
-      label = parts[0].trim();
-      priceText = parts.slice(1).join(' ').trim();
-    } else {
-      return raw;
+    function buildReceiptText() {
+      const o = activeOrderData;
+      if (!o) return 'Nenhum pedido ativo.';
+      const rawLines = Array.isArray(o.orderItems) && o.orderItems.length
+        ? o.orderItems.map(item => formatReceiptItemLine(item, 36))
+        : buildOrderItemLines(o).map(line => formatReceiptItemLine(line, 36));
+      const lines = rawLines.length ? rawLines.join('\n') : ' - Sem itens';
+      const subtotal = o.subtotal ?? Math.max(0, Number(o.total || 0) - Number(o.deliveryFee || 0));
+      const fee = o.deliveryFee ?? Number(storeConfig.fee || 0);
+      const gpsLine = o.coords ? `${Number(o.coords.lat).toFixed(5)}, ${Number(o.coords.lng).toFixed(5)}` : 'Não informado';
+      return [
+        `*** ${String(storeConfig.name || 'RESTAURANTE SABOR CASEIRO').toUpperCase()} ***`,
+        `Pedido: ${o.orderCode || o.id}`,
+        `Cliente: ${o.clientName || '-'}`,
+        `Tel: ${o.phone || '-'}`,
+        `End: ${o.address || '-'}`,
+        `GPS: ${gpsLine}`,
+        '------------------------------------',
+        'Itens:',
+        lines,
+        '------------------------------------',
+        `Subtotal: ${fmt(subtotal)}`,
+        `Entrega: ${fmt(fee)}`,
+        `TOTAL: ${fmt(o.total)}`,
+        `Pagto: ${o.pay || 'Pix'}`,
+        `Status: ${o.status || '-'}`,
+        '------------------------------------',
+        'Rastreio:',
+        getTrackUrl(o.id)
+      ].join('\n');
     }
-  }
-
-  priceText = priceText.replace(/^R\$\s*/, 'R$ ');
-  const minDots = 3;
-  const maxLabelLen = Math.max(8, width - priceText.length - minDots - 1);
-  if (label.length > maxLabelLen) {
-    label = label.slice(0, maxLabelLen - 1).trimEnd() + '…';
-  }
-  const dotsCount = Math.max(minDots, width - label.length - priceText.length);
-  return `${label}${'·'.repeat(dotsCount)}${priceText}`;
-}
-
-function buildReceiptText() {
-  const o = activeOrderData;
-  if (!o) return 'Nenhum pedido ativo.';
-
-  const rawLines = Array.isArray(o.orderItems) && o.orderItems.length
-    ? o.orderItems.map(item => formatReceiptItemLine(item, 36))
-    : buildOrderItemLines(o).map(line => formatReceiptItemLine(line, 36));
-
-  const lines = rawLines.length ? rawLines.join('\n') : ' - Sem itens';
-  const subtotal = o.subtotal ?? Math.max(0, Number(o.total || 0) - Number(o.deliveryFee || 0));
-  const fee = o.deliveryFee ?? Number(storeConfig.fee || 0);
-  const gpsLine = o.coords
-    ? `${Number(o.coords.lat).toFixed(5)}, ${Number(o.coords.lng).toFixed(5)}`
-    : 'Não informado';
-
-  return [
-    `${String('🍽️RESTAURANTE SABOR CASEIRO🍽️').toUpperCase()} `,
-    `Pedido 📝: ${o.orderCode || o.id}`,
-    `Cliente 👤: ${o.clientName || '-'}`,
-    `Tel 📱: ${o.phone || '-'}`,
-    `End: 🏠 ${o.address || '-'}`,
-    `GPS. 📍: ${gpsLine}`,
-    '------------------------------------',
-    'Itens:',
-    lines,
-    '------------------------------------',
-    `Subtotal: ${fmt(subtotal)}`,
-    `Entrega: ${fmt(fee)}`,
-    `TOTAL: ${fmt(o.total)}`,
-    `Pagto: ${o.pay || 'Pix'}`,
-    `Status: ${o.status || '-'}`,
-    '------------------------------------',
-    'Agradecemos pela Preferência!',
-    'E lhe desejamos um feliz Ano Novo',
-  ].join('\n');
-}
 
     window.openReceiptModal = () => {
       document.getElementById('receiptPrintArea').textContent = buildReceiptText();
@@ -1936,8 +1674,7 @@ function buildReceiptText() {
     };
 
     window.sendOrderToWhatsApp = () => {
-      const text = encodeURIComponent(buildReceiptText());
-      window.open(`https://wa.me/${WHATSAPP_TARGET}?text=${text}`, '_blank');
+      window.open(`https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(buildReceiptText())}`, '_blank');
     };
 
     window.openWhatsAppGeneral = () => {
@@ -1965,12 +1702,13 @@ function buildReceiptText() {
 
     onSnapshot(doc(db, 'config', 'store'), snap => {
       if (snap.exists()) storeConfig = { ...storeConfig, ...snap.data() };
+      const logoSrc = storeConfig.logo || 'food.png';
       document.getElementById('storeName').textContent = storeConfig.name;
-      document.getElementById('storeLogo').src = storeConfig.logo || 'food.png';
+      document.getElementById('storeCover').src = logoSrc;
+      document.getElementById('storeAvatar').src = logoSrc;
       document.getElementById('infoAddress').textContent = storeConfig.address;
       document.getElementById('infoPhone').textContent = storeConfig.phone;
       document.getElementById('infoFee').textContent = fmt(storeConfig.fee);
-      document.getElementById('feeMetricText').textContent = fmt(storeConfig.fee);
       updateStoreAvailability();
       renderPromoCarousel();
     });
