@@ -459,6 +459,10 @@
 
     const WHATSAPP_TARGET = '5598985742880';
     const DELIVERY_DURATION_MS = 30 * 60 * 1000;
+    const ANNA_RUTH_PIX_KEY = '63280896355';
+    const ANNA_RUTH_MERCHANT_NAME = 'ANNA RUTH BELFORT DO MONT';
+    const ANNA_RUTH_MERCHANT_CITY = 'SAO PAULO';
+
     const DEFAULT_BANNERS = [
       { img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=80', title: 'Comida caseira fresquinha', subtitle: 'Pratos preparados na hora com entrega rápida' },
       { img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80', title: 'Acumule pontos a cada pedido', subtitle: 'R$ 1,00 = 1 ponto na sua conta por Nome e Celular' },
@@ -470,7 +474,7 @@
       phone: '(98) 98574-2880',
       address: 'Cid. Operária - São Luís/MA',
       fee: 5,
-      pix: '',
+      pix: ANNA_RUTH_PIX_KEY,
       logo: 'food.png',
       openTime: '11:00',
       closeTime: '13:30',
@@ -519,27 +523,47 @@
       return crc.toString(16).toUpperCase().padStart(4, '0');
     }
 
+    // Extrai exclusivamente a chave Pix de Anna Ruth (mesmo que o campo storeConfig.pix
+    // contenha um ou mais códigos BR Code EMV colados/duplicados).
+    function extractAnnaRuthPixKey(rawPix) {
+      const raw = String(rawPix || '').trim();
+      if (!raw) return ANNA_RUTH_PIX_KEY;
+
+      const annaBlockMatch = raw.match(/0014br\.gov\.bcb\.pix0111(\d{11})/i)
+        || raw.match(/0014BR\.GOV\.BCB\.PIX0111(\d{11})/);
+      if (annaBlockMatch?.[1]) return annaBlockMatch[1];
+
+      if (raw.includes(ANNA_RUTH_PIX_KEY)) return ANNA_RUTH_PIX_KEY;
+
+      // Se já for uma chave simples (não EMV), usa ela; caso contrário, mantém Anna Ruth.
+      if (!raw.startsWith('000201')) return raw;
+      return ANNA_RUTH_PIX_KEY;
+    }
+
     function sanitizePixKey(rawKey) {
-      const key = String(rawKey || '').trim();
-      if (!key) return '';
+      const extracted = extractAnnaRuthPixKey(rawKey);
+      const key = String(extracted || ANNA_RUTH_PIX_KEY).trim();
       if (key.includes('@') || (key.includes('-') && key.length > 20)) return key;
       const digits = key.replace(/\D/g, '');
-      if (/^\d{10,11}$/.test(digits) && !key.startsWith('+')) return `+55${digits}`;
-      if (/^\d{12,13}$/.test(digits) && !key.startsWith('+')) return `+${digits}`;
-      return key;
+      return digits || ANNA_RUTH_PIX_KEY;
     }
 
     function buildPixPayload({ pixKey, merchantName, merchantCity = 'SAO LUIS', amount = 0, txid = '***' }) {
       const cleanKey = sanitizePixKey(pixKey);
       if (!cleanKey) return '';
+      const isAnnaRuth = cleanKey === ANNA_RUTH_PIX_KEY;
+
       const gui = emvField('00', 'br.gov.bcb.pix');
       const keyField = emvField('01', cleanKey);
       const merchantAccountInfo = emvField('26', gui + keyField);
 
-      const safeName = String(merchantName || 'LOJA')
+      const rawName = isAnnaRuth ? ANNA_RUTH_MERCHANT_NAME : (merchantName || 'LOJA');
+      const rawCity = isAnnaRuth ? ANNA_RUTH_MERCHANT_CITY : (merchantCity || 'SAO LUIS');
+
+      const safeName = String(rawName)
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .replace(/[^A-Za-z0-9 ]/g, '').trim().toUpperCase().slice(0, 25) || 'LOJA';
-      const safeCity = String(merchantCity || 'SAO LUIS')
+      const safeCity = String(rawCity)
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .replace(/[^A-Za-z0-9 ]/g, '').trim().toUpperCase().slice(0, 15) || 'SAO LUIS';
       const safeTxid = String(txid || '***').replace(/[^A-Za-z0-9*]/g, '').slice(0, 25) || '***';
@@ -562,6 +586,26 @@
       ].join('');
 
       return partial + crc16Ccitt(partial);
+    }
+
+    function refreshPaymentPixUI(orderLike) {
+      const total = parseMoney(orderLike?.total);
+      const code = orderLike?.orderCode || orderLike?.id || '-';
+      const status = orderLike?.status || 'Aguardando confirmação do Pix';
+      const pixCode = buildPixPayload({
+        pixKey: storeConfig.pix,
+        merchantName: storeConfig.name,
+        merchantCity: 'SAO LUIS',
+        amount: total,
+        txid: '***'
+      });
+      activePixPayload = pixCode || ANNA_RUTH_PIX_KEY;
+
+      document.getElementById('payOrderCode').textContent = code;
+      document.getElementById('payOrderTotal').textContent = fmt(total);
+      document.getElementById('pixKeyText').textContent = activePixPayload;
+      document.getElementById('pixArea').style.display = 'block';
+      document.getElementById('payStatusBadge').textContent = status;
     }
 
     const showToast = msg => {
@@ -912,25 +956,26 @@
         renderCustomerLoyaltyUI();
 
         activeOrderId = docRef.id;
+        activeOrderData = {
+          id: docRef.id,
+          orderCode,
+          clientName: name,
+          phone,
+          address,
+          items: itemsText,
+          orderItems,
+          subtotal: sub,
+          deliveryFee: fee,
+          total,
+          status: initialStatus,
+          coords: userCoords
+        };
         localStorage.setItem('sc_last_order_id', activeOrderId);
         cart = [];
         saveCart();
         closeModal('summaryModal');
 
-        const pixCode = buildPixPayload({
-          pixKey: storeConfig.pix,
-          merchantName: storeConfig.name,
-          merchantCity: 'SAO LUIS',
-          amount: total,
-          txid: '***'
-        });
-        activePixPayload = pixCode || storeConfig.pix || '';
-
-        document.getElementById('payOrderCode').textContent = orderCode;
-        document.getElementById('payOrderTotal').textContent = fmt(total);
-        document.getElementById('pixKeyText').textContent = activePixPayload || 'Chave Pix não configurada';
-        document.getElementById('pixArea').style.display = 'block';
-        document.getElementById('payStatusBadge').textContent = initialStatus;
+        refreshPaymentPixUI(activeOrderData);
         document.getElementById('paymentModal').classList.add('open');
 
         watchOrder(activeOrderId, true);
@@ -944,8 +989,14 @@
     };
 
     window.copyPix = () => {
-      const code = activePixPayload || storeConfig.pix || '';
-      if (!code) return showToast('Chave Pix não configurada.');
+      const total = activeOrderData?.total ?? cart.reduce((s, i) => s + parseMoney(i.price) * Number(i.qty || 0), 0);
+      const code = buildPixPayload({
+        pixKey: storeConfig.pix,
+        merchantName: storeConfig.name,
+        merchantCity: 'SAO LUIS',
+        amount: total,
+        txid: '***'
+      }) || activePixPayload || ANNA_RUTH_PIX_KEY;
       navigator.clipboard.writeText(code);
       showToast('Pix Copia e Cola copiado!');
     };
@@ -1004,6 +1055,7 @@
         if (!snap.exists()) return;
         activeOrderData = { id: snap.id, ...snap.data() };
         activeOrderId = snap.id;
+        refreshPaymentPixUI(activeOrderData);
         if (fromPayment && (activeOrderData.paymentStatus === 'paid' || activeOrderData.status === 'Em preparo' || activeOrderData.status === 'Pagamento Confirmado!')) {
           closeModal('paymentModal');
           showToast('Pagamento confirmado! Acompanhe seu pedido.');
@@ -1129,6 +1181,7 @@
       document.getElementById('infoFee').textContent = fmt(storeConfig.fee);
       updateStoreAvailability();
       renderPromoCarousel();
+      if (activeOrderData) refreshPaymentPixUI(activeOrderData);
     });
 
     onSnapshot(collection(db, 'menu_items'), snap => {
